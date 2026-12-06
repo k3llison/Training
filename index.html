@@ -87,7 +87,7 @@ const PLAN={
 Push:{ex:[["inc","Incline press","2 · 6–10","70x10",2],["shp","Shoulder press (machine)","2 · 6–10","175x9",2],["fly","Cable fly","1 · 10–15","30x14",1],["lat","Cable lateral raise","2 · 12–20","10x16",2],["tri","Rope pressdown","1 + drop · 8–12","60x12",2,"d"],["oh","DB overhead tricep ext.","1 + drop · 8–12","60x8",2,"d"],["slam","Med ball slam","3 · 8 explosive","",3],["cc","Rope cable crunch","2 · 20","70x20",2],["pal","Pallof press","2 · 15/side","25x15",2]],mob:"Push"},
 Pull:{ex:[["lpd","Wide lat pulldown","2 · 6–10","160x6–8",2],["row","Machine row","2 · 8–12","145x11",2],["chin","Overhand chin-up","2 · near failure","8, 7",2],["rfly","Reverse cable fly","2 · 12–20","",2],["cur","DB preacher curl","2 · 6–10","45x6",2],["dbr","Single-arm DB row","2 · 8–12","60x9",2]],mob:"Pull"},
 Legs:{ex:[["sq","Squat","2 · 8–12","55x11",2],["lp","Leg press","2 · 12–15","235x16",2],["sps","Smith split squat","2 · 10–15/leg","30x13",2],["lc","Seated leg curl","2 · 8–12","145x8",2],["cr","Standing calf raise","2 · 10–15","145x15, 14",2],["jmp","Box jump or KB swing","3 · 5–8","",3],["rci","Reverse crunch iso hold","2 · 20–30 sec","20 sec",2,"s"],["dc","Decline crunch","2 · 25","25x2",2],["spl","Side plank","2 · 30–45 sec/side","30 sec",2,"s"]],mob:"Legs"},
-Intervals:{cardio:"5 min easy warm-up, then 6–10 rounds of 1 min hard (RPE 8–9) / 90 sec easy, 5 min cooldown.",act:1},
+Intervals:{cardio:"5 min easy warm-up, then 6–10 rounds of 1 min hard (RPE 8–9) / 90 sec easy, 5 min cooldown.",act:1,rounds:1},
 Mobility:{cardio:"Zone 2, 30–40 min at RPE 4–5, then the full mobility flow.",act:1,mob:"Mobility"},
 Long:{cardio:"Long easy aerobic, 45–60 min, RPE 4–5.",act:1},
 Rest:{cardio:"Rest day. Optional 20–30 min walk."}};
@@ -122,12 +122,12 @@ const dstr=new Date(date+"T12:00:00").toLocaleDateString(undefined,{weekday:"lon
 root.append(h("div",{className:"top"},h("input",{type:"date",value:date,on:{change:ev=>{date=ev.target.value||tdy();render()}}}),h("select",{on:{change:ev=>{entry().sess=ev.target.value;save();render()}}},Object.keys(PLAN).map(k=>h("option",{value:k,selected:k===sess},NAMES[k]||k)))),
 h("div",{className:"hero",vars:{"--c1":m[1],"--c2":m[2]}},h("div",{className:"hk"},dstr),h("div",{className:"ht"},NAMES[sess]||sess),h("div",{className:"hs"},m[0]),h("div",{className:"bar"},h("i",{id:"pb"})),h("div",{className:"hp",id:"prog"})));
 if(pl.cardio){const c=h("div",{className:"card"},h("div",{},pl.cardio));
-if(pl.act)c.append(h("input",{type:"text",placeholder:"Activity (hike, run, bike…)",value:e.a||"",style:"margin-top:12px",on:{input:ev=>{entry().a=ev.target.value;save()}}}),h("div",{className:"row",style:"margin-top:10px"},h("span",{className:"mu sp"},"Minutes done"),h("input",{type:"number",inputMode:"numeric",value:e.c||"",style:"max-width:120px;text-align:center",on:{input:ev=>{entry().c=+ev.target.value;save()}}})));
+if(pl.act)c.append(h("input",{type:"text",placeholder:"Activity (hike, run, bike…)",value:e.a||"",style:"margin-top:12px",on:{input:ev=>{entry().a=ev.target.value;save()}}}),h("div",{className:"row",style:"margin-top:10px"},h("span",{className:"mu sp"},"Minutes done"),h("input",{type:"number",inputMode:"numeric",value:e.c||"",style:"max-width:120px;text-align:center",on:{input:ev=>{entry().c=+ev.target.value;save()}}})),pl.rounds?h("div",{className:"row",style:"margin-top:10px"},h("span",{className:"mu sp"},"Rounds completed"),h("input",{type:"number",inputMode:"numeric",value:e.r||"",style:"max-width:120px;text-align:center",on:{input:ev=>{entry().r=+ev.target.value;save()}}})):"");
 root.append(c)}
 (pl.ex||[]).forEach(x=>root.append(exCard(x)));
 if(pl.mob)root.append(h("div",{className:"sec"},"Mobility"),h("div",{className:"card mob"},MOB[pl.mob].map((n,i)=>h("label",{className:e.m[i]?"on":""},h("input",{type:"checkbox",checked:!!e.m[i],on:{change:ev=>{ev.target.parentNode.classList.toggle("on",ev.target.checked);entry().m[i]=ev.target.checked;save();prog()}}}),h("span",{},n)))));
 return root}
-function hasData(e){return !!(e&&(e.c||e.a||Object.values(e.m||{}).some(Boolean)||Object.values(e.x||{}).some(x=>x.d||fmt(x))))}
+function hasData(e){return !!(e&&(e.c||e.r||e.a||Object.values(e.m||{}).some(Boolean)||Object.values(e.x||{}).some(x=>x.d||fmt(x))))}
 function copyBk(){const t=JSON.stringify(S),a=document.getElementById("bk");a.value=t;a.select();try{navigator.clipboard.writeText(t).then(()=>status("Backup copied"),()=>status("Select the text and copy it"))}catch(e){status("Select the text and copy it")}}
 function restoreBk(){try{const o=JSON.parse(document.getElementById("bk").value);if(!o||!o.s)throw 0;if(!confirm("Replace everything on this device with this backup?"))return;S={s:o.s};save();render()}catch(e){status("That doesn’t look like a backup")}}
 function history(){const root=h("div");
@@ -137,7 +137,7 @@ h("div",{className:"fl"},["All"].concat(Object.keys(PLAN).filter(k=>k!=="Rest"))
 if(!ds.length)root.append(h("div",{className:"card empty"},"Nothing here yet. Log a session and it will show up."));
 ds.forEach((d,i)=>{const e=S.s[d],k=sessOf(d),pl=PLAN[k],m=META[k],b=h("div",{className:"hb"});
 (pl.ex||[]).forEach(x=>{const v=e.x[x[0]];if(v&&(fmt(v)||v.d)){const a=fa(v);b.append(h("div",{className:"hl"},h("b",{},x[1]),h("div",{className:"pl"},(a.length?a:["done"]).map(t=>h("span",{},t)))))}});
-if(pl.act){const t=[e.a,e.c?e.c+" min":""].filter(Boolean).join(" · ");if(t)b.append(h("div",{className:"hl"},h("b",{},"Cardio"),h("div",{className:"pl"},h("span",{},t))))}
+if(pl.act){const t=[e.a,e.c?e.c+" min":"",e.r?e.r+(e.r===1?" round":" rounds"):""].filter(Boolean).join(" · ");if(t)b.append(h("div",{className:"hl"},h("b",{},"Cardio"),h("div",{className:"pl"},h("span",{},t))))}
 if(pl.mob){const n=Object.values(e.m||{}).filter(Boolean).length;if(n)b.append(h("div",{className:"hl"},h("b",{},"Mobility"),h("div",{className:"pl"},h("span",{},n+" of "+MOB[pl.mob].length))))}
 const dt=new Date(d+"T12:00:00"),cnt=b.children.length;
 const det=h("details",{className:"card",vars:{"--c1":m[1],"--c2":m[2]}},h("summary",{},h("div",{className:"db"},h("small",{},dt.toLocaleDateString(undefined,{weekday:"short"}).toUpperCase()),h("b",{},String(dt.getDate()))),h("div",{className:"sm"},h("b",{},NAMES[k]||k),h("span",{},dt.toLocaleDateString(undefined,{month:"short",day:"numeric"})+" · "+cnt+(cnt===1?" item":" items"))),h("i",{className:"chev"})),b);det.open=i===0;root.append(det)});
