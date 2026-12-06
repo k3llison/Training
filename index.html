@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Training">
+<meta name="theme-color" content="#1b2a49">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Training Tracker</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#14181f;--mu:#667085;--ac:#2f6df6;--ok:#12a150;--bd:#e3e6eb;--in:#f0f2f5;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1218;--card:#181c24;--tx:#eef0f4;--mu:#98a1b3;--ac:#6b94ff;--ok:#3ccf7a;--bd:#2a303b;--in:#222834;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1218;--card:#181c24;--tx:#eef0f4;--mu:#98a1b3;--ac:#6b94ff;--ok:#3ccf7a;--bd:#2a303b;--in:#222834;color-scheme:dark}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+body{padding:12px 12px 96px;max-width:560px;margin:0 auto}
+h1{font-size:20px;margin:6px 0 2px}h2{font-size:15px;margin:16px 0 6px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px;margin:8px 0}
+.row{display:flex;gap:8px;align-items:center}.sp{flex:1}.mu{color:var(--mu);font-size:13px}
+input,select,button{font:inherit;color:var(--tx)}
+input[type=number],input[type=date],input[type=text],select,textarea{background:var(--in);border:1px solid var(--bd);border-radius:10px;padding:9px;width:100%;box-sizing:border-box}
+input[type=checkbox]{width:26px;height:26px;accent-color:var(--ok)}
+button.p{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:600}
+.ex b{display:block}.last{color:var(--ac);font-size:13px}
+.in2{display:grid;grid-template-columns:1fr 1fr 34px;gap:8px;margin-top:8px;align-items:center}
+.pill{display:inline-block;border-radius:99px;background:var(--in);padding:2px 10px;font-size:12px;color:var(--mu)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;background:none;border:0;padding:12px 4px;font-weight:600;color:var(--mu)}nav button.on{color:var(--ac)}
+.mob label{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--bd)}.mob label:last-child{border:0}
+.big{font-size:28px;font-weight:700}.bar{height:8px;background:var(--in);border-radius:9px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--ok)}
+</style></head><body>
+<div id="app"></div>
+<nav><button data-t="today" class="on">Today</button><button data-t="body">Body</button></nav>
+<script>
+const GOAL=185,KCAL=2260,PRO=166;
+const MOB={
+Push:["Thoracic extension on roller","Thread the needle","Doorway pec stretch","Wall slides","Band pass-throughs","Wrist stretch"],
+Pull:["Dead hang","Child’s pose side reach","Cat-cow","Open book","Wall biceps stretch","90/90 hip switches"],
+Legs:["Ankle wall rocks","Couch stretch","Deep squat hold","Active straight-leg raise","Figure-4 stretch"],
+Mobility:["Cat-cow","World’s greatest stretch","90/90 hip switches","Deep squat hold","Couch stretch","Active straight-leg raise","Cossack squat","Thread the needle","Shoulder CARs","Downward dog calf pedal","Crocodile breathing"]};
+const PLAN={
+Push:{ex:[["inc","Incline press","2 · 6–10","70x10"],["shp","Shoulder press (machine)","2 · 6–10","175x9"],["fly","Cable fly","1 · 10–15","30x14"],["lat","Cable lateral raise","2 · 12–20","10x16"],["tri","Rope pressdown","1 + drop · 8–12","60x12"],["oh","DB overhead tricep ext.","1 + drop · 8–12","60x8"],["slam","Med ball slam","3 · 8 explosive",""],["cc","Rope cable crunch","2 · 20","70x20"],["pal","Pallof press","2 · 15/side","25x15"]],mob:"Push"},
+Pull:{ex:[["lpd","Wide lat pulldown","2 · 6–10","160x6–8"],["row","Machine row","2 · 8–12","145x11"],["chin","Overhand chin-up","2 · near failure","8, 7"],["rfly","Reverse cable fly","2 · 12–20",""],["cur","DB preacher curl","2 · 6–10","45x6"],["dbr","Single-arm DB row","2 · 8–12","60x9"]],mob:"Pull"},
+Legs:{ex:[["sq","Squat","2 · 8–12","55x11"],["lp","Leg press","2 · 12–15","235x16"],["sps","Smith split squat","2 · 10–15/leg","30x13"],["lc","Seated leg curl","2 · 8–12","145x8"],["cr","Standing calf raise","2 · 10–15","145x15, 14"],["jmp","Box jump or KB swing","3 · 5–8",""],["rci","Reverse crunch iso hold","2 · 20–30 sec","20 sec"],["dc","Decline crunch","2 · 25","25x2"],["spl","Side plank","2 · 30–45 sec/side","30 sec"]],mob:"Legs"},
+Intervals:{cardio:"5 min easy warm-up, then 6–10 rounds of 1 min hard (RPE 8–9) / 90 sec easy, 5 min cooldown."},
+Mobility:{cardio:"Zone 2, 30–40 min at RPE 4–5, then the full mobility flow.",mob:"Mobility"},
+Long:{cardio:"Long easy aerobic, 45–60 min, RPE 4–5. Hike, run, or ride."},
+Rest:{cardio:"Rest day. Optional 20–30 min walk."}};
+const BYDAY=["Rest","Push","Pull","Intervals","Mobility","Legs","Long"];
+const NAMES={Mobility:"Zone 2 + Mobility",Long:"Long easy"};
+const tdy=()=>new Date().toLocaleDateString("en-CA");
+let S={s:{},wt:{},nu:{}},tab="today",date=tdy(),doc=null,tm,sess=null;
+try{const l=localStorage.getItem("trk");if(l)S=JSON.parse(l)}catch(e){}
+function h(t,a,...k){const e=document.createElement(t);for(const x in a||{}){if(x==="on")for(const v in a.on)e.addEventListener(v,a.on[v]);else if(x in e&&x!=="list")e[x]=a[x];else e.setAttribute(x,a[x])}k.flat().forEach(c=>e.append(c instanceof Node?c:document.createTextNode(c??"")));return e}
+function status(t){const e=document.getElementById("st");if(e)e.textContent=t}
+function save(){clearTimeout(tm);status("Saving…");tm=setTimeout(()=>{try{localStorage.setItem("trk",JSON.stringify(S));status("Saved on this device")}catch(e){status("Couldn’t save: storage is full or blocked")}},300)}
+function entry(){return S.s[date]=S.s[date]||{x:{},m:{},c:0}}
+function last(key){const ds=Object.keys(S.s).filter(d=>d<date).sort().reverse();for(const d of ds){const x=S.s[d].x&&S.s[d].x[key];if(x&&(x.w||x.r))return (x.w||"?")+" × "+(x.r||"?")+" ("+d.slice(5)+")"}return""}
+function setS(k,f,v){const e=entry();e.x[k]=e.x[k]||{};e.x[k][f]=v;save();prog()}
+function prog(){const p=document.getElementById("prog");if(!p)return;const pl=PLAN[sess];const e=entry();let n=0,t=0;if(pl.ex){pl.ex.forEach(x=>{t++;if(e.x[x[0]]&&e.x[x[0]].d)n++})}if(pl.mob){MOB[pl.mob].forEach((_,i)=>{t++;if(e.m[i])n++})}p.textContent=t?n+" / "+t+" done":""}
+function today(){const root=h("div");
+const dow=new Date(date+"T12:00:00").getDay();sess=(S.s[date]&&S.s[date].sess)||BYDAY[dow];if(!PLAN[sess])sess=BYDAY[dow];
+root.append(h("h1",{},"Training"),h("div",{className:"row"},h("input",{type:"date",value:date,on:{change:e=>{date=e.target.value||tdy();render()}}}),h("select",{on:{change:e=>{entry().sess=e.target.value;save();render()}}},Object.keys(PLAN).map(k=>h("option",{value:k,selected:k===sess},NAMES[k]||k)))));
+const pl=PLAN[sess];
+root.append(h("div",{className:"row",style:"margin-top:10px"},h("h2",{style:"margin:0"},NAMES[sess]||sess),h("span",{className:"sp"}),h("span",{className:"pill",id:"prog"})));
+if(pl.cardio){const e=entry();root.append(h("div",{className:"card"},h("div",{},pl.cardio),h("div",{className:"row",style:"margin-top:10px"},h("span",{className:"mu"},"Minutes done"),h("input",{type:"number",inputMode:"numeric",value:e.c||"",style:"max-width:110px",on:{input:ev=>{entry().c=+ev.target.value;save()}}}))))}
+if(pl.ex){pl.ex.forEach(x=>{const v=(entry().x[x[0]])||{};const l=last(x[0]);
+root.append(h("div",{className:"card ex"},h("b",{},x[1]),h("span",{className:"mu"},x[2]+(x[3]?" · target "+x[3]:"")),l?h("div",{className:"last"},"Last: "+l):"",
+h("div",{className:"in2"},h("input",{type:"text",inputMode:"decimal",placeholder:"Weight",value:v.w||"",on:{input:e=>setS(x[0],"w",e.target.value)}}),h("input",{type:"text",inputMode:"decimal",placeholder:"Reps",value:v.r||"",on:{input:e=>setS(x[0],"r",e.target.value)}}),h("input",{type:"checkbox",checked:!!v.d,on:{change:e=>setS(x[0],"d",e.target.checked)}}))))})}
+if(pl.mob){const e=entry();root.append(h("h2",{},"Mobility"),h("div",{className:"card mob"},MOB[pl.mob].map((n,i)=>h("label",{},h("input",{type:"checkbox",checked:!!e.m[i],on:{change:ev=>{entry().m[i]=ev.target.checked;save();prog()}}}),n))))}
+root.append(h("div",{className:"mu",id:"st",style:"text-align:center;margin-top:14px"},""));
+return root}
+function body(){const root=h("div");const w=S.wt[date];
+const ws=Object.keys(S.wt).sort();const rec=ws.slice(-7).map(d=>S.wt[d]);const avg=rec.length?rec.reduce((a,b)=>a+b,0)/rec.length:null;
+const n=S.nu[date]||{};
+root.append(h("h1",{},"Body"),h("input",{type:"date",value:date,on:{change:e=>{date=e.target.value||tdy();render()}}}),
+h("h2",{},"Weigh-in"),h("div",{className:"card"},h("div",{className:"row"},h("input",{type:"number",inputMode:"decimal",step:"0.1",placeholder:"Weight (lb)",value:w||"",id:"wi"}),h("button",{className:"p",on:{click:()=>{const v=parseFloat(document.getElementById("wi").value);if(v>0){S.wt[date]=v;save();render()}}}},"Save")),
+avg!==null?h("div",{style:"margin-top:10px"},h("div",{className:"big"},avg.toFixed(1)+" lb"),h("div",{className:"mu"},"7-entry average · "+(avg-GOAL>0?(avg-GOAL).toFixed(1)+" lb to goal of "+GOAL:"goal of "+GOAL+" reached"))):h("div",{className:"mu",style:"margin-top:8px"},"No weigh-ins yet.")),
+h("h2",{},"Food today"),h("div",{className:"card"},
+[["k","Calories",KCAL,"kcal"],["p","Protein",PRO,"g"]].map(([f,lab,tg,u])=>{const val=+n[f]||0;return h("div",{style:"margin-bottom:10px"},h("div",{className:"row"},h("span",{className:"sp"},lab),h("input",{type:"number",inputMode:"numeric",value:n[f]||"",placeholder:"0",style:"max-width:110px",on:{input:e=>{S.nu[date]=S.nu[date]||{};S.nu[date][f]=+e.target.value;save();const b=e.target.closest("div[style]").querySelector(".bar i"),m=e.target.closest("div[style]").querySelector(".mu");const v=+e.target.value||0;b.style.width=Math.min(100,v/tg*100)+"%";m.textContent=v+" / "+tg+" "+u}}})),h("div",{className:"bar"},h("i",{style:"width:"+Math.min(100,val/tg*100)+"%"})),h("div",{className:"mu"},val+" / "+tg+" "+u))})),
+h("h2",{},"Recent weigh-ins"),h("div",{className:"card"},ws.length?ws.slice(-10).reverse().map(d=>h("div",{className:"row"},h("span",{className:"sp"},d),h("b",{},S.wt[d].toFixed(1)))):h("div",{className:"mu"},"Nothing logged yet.")),
+h("h2",{},"Backup"),h("div",{className:"card"},h("div",{className:"mu",style:"margin-bottom:8px"},"Data lives only on this device. Copy a backup now and then and paste it into Notes. To restore, paste it below."),h("textarea",{id:"bk",rows:3,placeholder:"Backup text appears here"}),h("div",{className:"row",style:"margin-top:8px"},h("button",{className:"p",on:{click:copyBk}},"Copy backup"),h("button",{className:"p",on:{click:restoreBk}},"Restore"))),
+h("div",{className:"mu",id:"st",style:"text-align:center;margin-top:14px"},""));
+return root}
+function copyBk(){const t=JSON.stringify(S),a=document.getElementById("bk");a.value=t;a.select();try{navigator.clipboard.writeText(t).then(()=>status("Backup copied"),()=>status("Select the text and copy it"))}catch(e){status("Select the text and copy it")}}
+function restoreBk(){try{const o=JSON.parse(document.getElementById("bk").value);if(!o||!o.s||!o.wt)throw 0;if(!confirm("Replace everything on this device with this backup?"))return;S={s:o.s,wt:o.wt,nu:o.nu||{}};save();render()}catch(e){status("That doesn’t look like a backup")}}
+function render(){const a=document.getElementById("app");a.replaceChildren(tab==="today"?today():body());prog()}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{tab=b.dataset.t;document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));render()}));
+render();
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+status("Saved on this device");
+</script></body></html>
