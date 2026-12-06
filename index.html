@@ -72,6 +72,16 @@ nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;
 nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav button.on{color:#fff;background:linear-gradient(135deg,var(--ac),var(--ac2))}
 #st{text-align:center;margin-top:16px}
+.hero .hx{position:absolute;top:14px;right:14px;z-index:2;background:rgba(255,255,255,.25);color:#fff}
+.hl.sh b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
+#jump{scroll-margin-top:12px}
+.add{width:100%;margin-top:16px;display:flex;align-items:center;justify-content:center;gap:10px;padding:16px;border:2px dashed var(--bd);border-radius:20px;background:transparent;color:var(--mu);font-weight:700;font-size:16px}
+.add span{font-size:28px;line-height:1;color:var(--ac);font-weight:500}
+.menu{display:flex;gap:8px;margin-top:10px}.opt{flex:1;padding:14px;border:0;border-radius:16px;background:var(--card);box-shadow:0 0 0 1px var(--bd);font-weight:700}
+.x{flex:none;border:0;background:var(--in);color:var(--mu);width:30px;height:30px;border-radius:50%;font-size:13px}
+.kinds{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.kinds .fc{background:var(--in);box-shadow:none;padding:8px 12px;font-size:14px}.kinds .fc.on{background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff}
+.gf{--c1:#16a34a;--c2:#65a30d}.gf .en{color:var(--c1)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 10px}.stat{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:12px 6px;text-align:center}.stat b{display:block;font-size:28px;font-weight:800;line-height:1.1}.stat span{font-size:12px;color:var(--mu)}
 </style></head><body>
 <div id="app"></div>
 <div id="st" class="mu"></div>
@@ -90,13 +100,17 @@ Legs:{ex:[["sq","Squat","2 · 8–12","55x11",2],["lp","Leg press","2 · 12–15
 Intervals:{cardio:"5 min easy warm-up, then 6–10 rounds of 1 min hard (RPE 8–9) / 90 sec easy, 5 min cooldown.",act:1,rounds:1},
 Mobility:{cardio:"Zone 2, 30–40 min at RPE 4–5, then the full mobility flow.",act:1,mob:"Mobility"},
 Long:{cardio:"Long easy aerobic, 45–60 min, RPE 4–5.",act:1},
+Golf:{golf:1},
 Rest:{cardio:"Rest day. Optional 20–30 min walk."}};
-const META={Push:["Chest · Shoulders · Triceps","#ff7a45","#ff4d6d"],Pull:["Back · Rear delts · Biceps","#3b82f6","#6366f1"],Legs:["Quads · Hamstrings · Calves · Power","#22c55e","#84cc16"],Intervals:["Conditioning","#f43f5e","#ec4899"],Mobility:["Easy aerobic + mobility flow","#06b6d4","#8b5cf6"],Long:["Aerobic base","#f59e0b","#f97316"],Rest:["Recovery","#64748b","#94a3b8"]};
+const META={Push:["Chest · Shoulders · Triceps","#ff7a45","#ff4d6d"],Pull:["Back · Rear delts · Biceps","#3b82f6","#6366f1"],Legs:["Quads · Hamstrings · Calves · Power","#22c55e","#84cc16"],Intervals:["Conditioning","#f43f5e","#ec4899"],Mobility:["Easy aerobic + mobility flow","#06b6d4","#8b5cf6"],Long:["Aerobic base","#f59e0b","#f97316"],Rest:["Recovery","#64748b","#94a3b8"],Golf:["Practice","#16a34a","#65a30d"],Other:["Extra","#64748b","#94a3b8"]};
+const KINDS=["Range","Short game","Putting","Course","Lesson"];
 const BYDAY=["Rest","Push","Pull","Intervals","Mobility","Legs","Long"];
-const NAMES={Intervals:"Intervals",Mobility:"Zone 2 + Mobility",Long:"Long easy"};
+const NAMES={Intervals:"Intervals",Mobility:"Zone 2 + Mobility",Long:"Long easy",Golf:"Golf"};
+const NUM="max-width:120px;text-align:center";
 const tdy=()=>new Date().toLocaleDateString("en-CA");
-let S={s:{}},tab="today",date=tdy(),tm,hf="All";
+let S={s:{}},tab="today",date=tdy(),tm,hf="All",jump=null;
 try{const l=localStorage.getItem("trk");if(l){const o=JSON.parse(l);if(o&&o.s)S={s:o.s}}}catch(e){}
+Object.values(S.s).forEach(e=>(e.ext||[]).forEach(x=>{if(x.t==="Other")x.t="Custom"}));
 function h(t,a,...k){const e=document.createElement(t);for(const x in a||{}){if(x==="on")for(const v in a.on)e.addEventListener(v,a.on[v]);else if(x==="vars")for(const v in a.vars)e.style.setProperty(v,a.vars[v]);else if(x in e&&x!=="list")e[x]=a[x];else e.setAttribute(x,a[x])}k.flat().forEach(c=>e.append(c instanceof Node?c:document.createTextNode(c??"")));return e}
 function status(t){document.getElementById("st").textContent=t}
 function save(){clearTimeout(tm);status("Saving…");tm=setTimeout(()=>{try{localStorage.setItem("trk",JSON.stringify(S));status("Saved on this device")}catch(e){status("Couldn’t save: storage is full or blocked")}},300)}
@@ -107,43 +121,81 @@ const ss=x=>x.sets||((x.w||x.r)?[{w:x.w,r:x.r}]:[]);
 const fa=x=>ss(x).filter(s=>s.w||s.r).map(s=>(s.w||"–")+" × "+(s.r||"–"));
 const fmt=x=>fa(x).join(", ");
 const sessOf=d=>{const e=S.s[d];return e&&e.sess&&PLAN[e.sess]?e.sess:BYDAY[new Date(d+"T12:00:00").getDay()]};
-function last(key){for(const d of Object.keys(S.s).filter(d=>d<date).sort().reverse()){const x=S.s[d].x&&S.s[d].x[key];const t=x&&fmt(x);if(t)return t+" · "+d.slice(5)}return""}
-function setS(k,i,f,v){const x=entry().x[k]=entry().x[k]||{};if(!x.sets){x.sets=ss(x).map(s=>({w:s.w||"",r:s.r||""}));delete x.w;delete x.r}while(x.sets.length<=i)x.sets.push({w:"",r:""});x.sets[i][f]=v;save()}
-function setD(k,v){const x=entry().x[k]=entry().x[k]||{};x.d=v;save();prog()}
-function prog(){const p=document.getElementById("prog"),b=document.getElementById("pb");if(!p)return;const pl=PLAN[sessOf(date)],e=ent();let n=0,t=0;(pl.ex||[]).forEach(x=>{t++;if(e.x[x[0]]&&e.x[x[0]].d)n++});if(pl.mob)MOB[pl.mob].forEach((_,i)=>{t++;if(e.m[i])n++});p.textContent=t?n+" of "+t+" done":"";b.style.width=t?(n/t*100)+"%":"0";b.parentNode.style.display=t?"":"none"}
-function exCard(x){const[key,name,desc,tg,n,o]=x;const v=ent().x[key]||{},arr=ss(v),l=last(key),rows=[];
+function last(key){for(const d of Object.keys(S.s).filter(d=>d<date).sort().reverse()){const e=S.s[d];for(const c of [e.x||{}].concat((e.ext||[]).filter(i=>i.t==="Session").map(i=>i.x||{}))){const t=c[key]&&fmt(c[key]);if(t)return t+" · "+d.slice(5)}}return""}
+function setS(W,k,i,f,v){const c=W(),x=c.x[k]=c.x[k]||{};if(!x.sets){x.sets=ss(x).map(s=>({w:s.w||"",r:s.r||""}));delete x.w;delete x.r}while(x.sets.length<=i)x.sets.push({w:"",r:""});x.sets[i][f]=v;save()}
+function exCard(x,R,W,upd){const[key,name,desc,tg,n,o]=x;const v=R().x[key]||{},arr=ss(v),l=last(key),rows=[];
 for(let i=0;i<n;i++){const s=arr[i]||{},dr=o==="d"&&i===n-1;rows.push(h("div",{className:"in2"},h("div",{className:"sn"+(dr?" dr":"")},dr?"DROP":String(i+1)),
-h("input",{type:"text",inputMode:"decimal",placeholder:"Weight",value:s.w||"",on:{input:e=>setS(key,i,"w",e.target.value)}}),
-h("input",{type:"text",inputMode:"decimal",placeholder:o==="s"?"Seconds":"Reps",value:s.r||"",on:{input:e=>setS(key,i,"r",e.target.value)}})))}
+h("input",{type:"text",inputMode:"decimal",placeholder:"Weight",value:s.w||"",on:{input:e=>setS(W,key,i,"w",e.target.value)}}),
+h("input",{type:"text",inputMode:"decimal",placeholder:o==="s"?"Seconds":"Reps",value:s.r||"",on:{input:e=>setS(W,key,i,"r",e.target.value)}})))}
 const chips=[tg?h("span",{className:"chip t"},"Target "+tg):"",l?h("span",{className:"chip l"},"Last "+l):""];
-return h("div",{className:"card ex"+(v.d?" done":"")},h("div",{className:"row"},h("div",{className:"sp"},h("div",{className:"en"},name),h("div",{className:"ed"},desc)),h("input",{type:"checkbox",checked:!!v.d,on:{change:e=>{e.target.closest(".ex").classList.toggle("done",e.target.checked);setD(key,e.target.checked)}}})),(tg||l)?h("div",{className:"chips"},chips):"",rows)}
-function today(){const root=h("div"),sess=sessOf(date),pl=PLAN[sess],e=ent(),m=META[sess];
+return h("div",{className:"card ex"+(v.d?" done":"")},h("div",{className:"row"},h("div",{className:"sp"},h("div",{className:"en"},name),h("div",{className:"ed"},desc)),h("input",{type:"checkbox",checked:!!v.d,on:{change:e=>{e.target.closest(".ex").classList.toggle("done",e.target.checked);const c=W();(c.x[key]=c.x[key]||{}).d=e.target.checked;save();upd()}}})),(tg||l)?h("div",{className:"chips"},chips):"",rows)}
+function golfFields(R,W,hd){const c=R();return h("div",{className:"card gf"},hd||h("div",{className:"en"},"Practice"),h("div",{className:"kinds"},KINDS.map(k=>h("button",{className:"fc"+(c.k===k?" on":""),on:{click:ev=>{W().k=k;[...ev.target.parentNode.children].forEach(b=>b.classList.toggle("on",b===ev.target));save()}}},k))),
+h("div",{className:"row",style:"margin-top:12px"},h("span",{className:"mu sp"},"Minutes"),h("input",{type:"number",inputMode:"numeric",value:c.c||"",style:NUM,on:{input:ev=>{W().c=+ev.target.value;save()}}})),
+h("input",{type:"text",placeholder:"Notes (optional)",value:c.n||"",style:"margin-top:10px",on:{input:ev=>{W().n=ev.target.value;save()}}}))}
+function block(sess,R,W,o){const pl=PLAN[sess],m=META[sess],out=[],pb=h("i"),pt=h("div",{className:"hp"});
+const upd=()=>{const e=R();let n=0,t=0;(pl.ex||[]).forEach(x=>{t++;if(e.x&&e.x[x[0]]&&e.x[x[0]].d)n++});if(pl.mob)MOB[pl.mob].forEach((_,i)=>{t++;if(e.m&&e.m[i])n++});pt.textContent=t?n+" of "+t+" done":"";pb.style.width=t?(n/t*100)+"%":"0";pb.parentNode.style.display=t?"":"none"};
+out.push(h("div",{className:"hero",vars:{"--c1":m[1],"--c2":m[2]}},h("div",{className:"hk"},o.label),h("div",{className:"ht"},NAMES[sess]||sess),h("div",{className:"hs"},m[0]),h("div",{className:"bar"},pb),pt,o.rm?h("button",{className:"x hx",title:"Remove",on:{click:o.rm}},"✕"):""));
+if(pl.golf)out.push(golfFields(R,W));
+if(pl.cardio){const e=R(),c=h("div",{className:"card"},h("div",{},pl.cardio));
+if(pl.act)c.append(h("input",{type:"text",placeholder:"Activity (hike, run, bike…)",value:e.a||"",style:"margin-top:12px",on:{input:ev=>{W().a=ev.target.value;save()}}}),h("div",{className:"row",style:"margin-top:10px"},h("span",{className:"mu sp"},"Minutes done"),h("input",{type:"number",inputMode:"numeric",value:e.c||"",style:NUM,on:{input:ev=>{W().c=+ev.target.value;save()}}})),pl.rounds?h("div",{className:"row",style:"margin-top:10px"},h("span",{className:"mu sp"},"Rounds completed"),h("input",{type:"number",inputMode:"numeric",value:e.r||"",style:NUM,on:{input:ev=>{W().r=+ev.target.value;save()}}})):"");
+out.push(c)}
+(pl.ex||[]).forEach(x=>out.push(exCard(x,R,W,upd)));
+if(pl.mob)out.push(h("div",{className:"sec"},"Mobility"),h("div",{className:"card mob"},MOB[pl.mob].map((n,i)=>{const on=!!(R().m||{})[i];return h("label",{className:on?"on":""},h("input",{type:"checkbox",checked:on,on:{change:ev=>{ev.target.parentNode.classList.toggle("on",ev.target.checked);W().m[i]=ev.target.checked;save();upd()}}}),h("span",{},n))})));
+upd();return out}
+const rm=x=>()=>{if(!confirm("Remove this entry?"))return;const l=entry().ext;l.splice(l.indexOf(x),1);save();render(true)};
+const hdr=(t,s,x)=>h("div",{className:"row"},h("div",{className:"sp"},h("div",{className:"en"},t),h("div",{className:"ed"},s)),h("button",{className:"x",title:"Remove",on:{click:rm(x)}},"✕"));
+function customCard(x){return h("div",{className:"card"},hdr("Other activity","Extra training",x),h("input",{type:"text",placeholder:"Activity (swim, basketball…)",value:x.a||"",style:"margin-top:12px",on:{input:ev=>{x.a=ev.target.value;save()}}}),
+h("div",{className:"row",style:"margin-top:12px"},h("span",{className:"mu sp"},"Minutes"),h("input",{type:"number",inputMode:"numeric",value:x.c||"",style:NUM,on:{input:ev=>{x.c=+ev.target.value;save()}}})),
+h("input",{type:"text",placeholder:"Notes (optional)",value:x.n||"",style:"margin-top:10px",on:{input:ev=>{x.n=ev.target.value;save()}}}))}
+function chooser(x){const opts=[["","Choose activity…"]].concat(["Push","Pull","Legs","Intervals","Mobility","Long"].map(k=>[k,NAMES[k]||k]),[["Custom","Custom activity"]]);
+return h("div",{className:"card"},hdr("Other activity","Pick what you did",x),h("select",{style:"margin-top:12px",on:{change:ev=>{const v=ev.target.value;if(!v)return;if(v==="Custom")x.t="Custom";else{x.s=v;x.x=x.x||{};x.m=x.m||{}}jump=x;save();render(true)}}},opts.map(([v,l])=>h("option",{value:v},l))))}
+function extNodes(x){let n;
+if(x.t==="Golf")n=[golfFields(()=>x,()=>x,hdr("Golf","Practice",x))];
+else if(x.t==="Custom")n=[customCard(x)];
+else if(x.s&&PLAN[x.s]){const C=()=>{x.x=x.x||{};x.m=x.m||{};return x};n=block(x.s,C,C,{label:"ALSO TODAY",rm:rm(x)})}
+else n=[chooser(x)];
+if(x===jump)n[0].id="jump";return n}
+function addBtn(){const menu=h("div",{className:"menu",style:"display:none"},["Golf","Other"].map(t=>h("button",{className:"opt",on:{click:()=>{const en=entry(),x=t==="Golf"?{t:"Golf",k:"",c:0,n:""}:{t:"Session",s:"",x:{},m:{}};(en.ext=en.ext||[]).push(x);jump=x;save();render(true)}}},t==="Golf"?"Golf practice":"Other activity")));
+return h("div",{},h("button",{className:"add",on:{click:()=>{menu.style.display=menu.style.display==="none"?"flex":"none"}}},h("span",{},"+"),"Add training"),menu)}
+function today(){const root=h("div"),sess=sessOf(date),e=ent();
 const dstr=new Date(date+"T12:00:00").toLocaleDateString(undefined,{weekday:"long",month:"short",day:"numeric"}).toUpperCase();
-root.append(h("div",{className:"top"},h("input",{type:"date",value:date,on:{change:ev=>{date=ev.target.value||tdy();render()}}}),h("select",{on:{change:ev=>{entry().sess=ev.target.value;save();render()}}},Object.keys(PLAN).map(k=>h("option",{value:k,selected:k===sess},NAMES[k]||k)))),
-h("div",{className:"hero",vars:{"--c1":m[1],"--c2":m[2]}},h("div",{className:"hk"},dstr),h("div",{className:"ht"},NAMES[sess]||sess),h("div",{className:"hs"},m[0]),h("div",{className:"bar"},h("i",{id:"pb"})),h("div",{className:"hp",id:"prog"})));
-if(pl.cardio){const c=h("div",{className:"card"},h("div",{},pl.cardio));
-if(pl.act)c.append(h("input",{type:"text",placeholder:"Activity (hike, run, bike…)",value:e.a||"",style:"margin-top:12px",on:{input:ev=>{entry().a=ev.target.value;save()}}}),h("div",{className:"row",style:"margin-top:10px"},h("span",{className:"mu sp"},"Minutes done"),h("input",{type:"number",inputMode:"numeric",value:e.c||"",style:"max-width:120px;text-align:center",on:{input:ev=>{entry().c=+ev.target.value;save()}}})),pl.rounds?h("div",{className:"row",style:"margin-top:10px"},h("span",{className:"mu sp"},"Rounds completed"),h("input",{type:"number",inputMode:"numeric",value:e.r||"",style:"max-width:120px;text-align:center",on:{input:ev=>{entry().r=+ev.target.value;save()}}})):"");
-root.append(c)}
-(pl.ex||[]).forEach(x=>root.append(exCard(x)));
-if(pl.mob)root.append(h("div",{className:"sec"},"Mobility"),h("div",{className:"card mob"},MOB[pl.mob].map((n,i)=>h("label",{className:e.m[i]?"on":""},h("input",{type:"checkbox",checked:!!e.m[i],on:{change:ev=>{ev.target.parentNode.classList.toggle("on",ev.target.checked);entry().m[i]=ev.target.checked;save();prog()}}}),h("span",{},n)))));
-return root}
-function hasData(e){return !!(e&&(e.c||e.r||e.a||Object.values(e.m||{}).some(Boolean)||Object.values(e.x||{}).some(x=>x.d||fmt(x))))}
+root.append(h("div",{className:"top"},h("input",{type:"date",value:date,on:{change:ev=>{date=ev.target.value||tdy();render()}}}),h("select",{on:{change:ev=>{entry().sess=ev.target.value;save();render()}}},Object.keys(PLAN).map(k=>h("option",{value:k,selected:k===sess},NAMES[k]||k)))));
+block(sess,ent,entry,{label:dstr}).forEach(n=>root.append(n));
+const ex=e.ext||[];
+if(ex.length)root.append(h("div",{className:"sec"},"Extra training"));
+ex.forEach(x=>extNodes(x).forEach(n=>root.append(n)));
+root.append(addBtn());return root}
+const golfRow=x=>{const p=[x.k,x.c?x.c+" min":""].filter(Boolean);return h("div",{className:"hl"},h("div",{},h("b",{},"Golf"),x.n?h("div",{className:"mu"},x.n):""),h("div",{className:"pl"},(p.length?p:["logged"]).map(t=>h("span",{},t))))};
+const customRow=x=>{const p=[x.c?x.c+" min":""].filter(Boolean);return h("div",{className:"hl"},h("div",{},h("b",{},x.a||"Other"),x.n?h("div",{className:"mu"},x.n):""),h("div",{className:"pl"},(p.length?p:["logged"]).map(t=>h("span",{},t))))};
+function rowsFor(sess,C){const pl=PLAN[sess],r=[];
+(pl.ex||[]).forEach(x=>{const v=C.x&&C.x[x[0]];if(v&&(fmt(v)||v.d)){const a=fa(v);r.push(h("div",{className:"hl"},h("b",{},x[1]),h("div",{className:"pl"},(a.length?a:["done"]).map(t=>h("span",{},t)))))}});
+if(pl.golf&&(C.k||C.c||C.n))r.push(golfRow(C));
+if(pl.act){const t=[C.a,C.c?C.c+" min":"",C.r?C.r+(C.r===1?" round":" rounds"):""].filter(Boolean).join(" · ");if(t)r.push(h("div",{className:"hl"},h("b",{},"Cardio"),h("div",{className:"pl"},h("span",{},t))))}
+if(pl.mob){const n=Object.values(C.m||{}).filter(Boolean).length;if(n)r.push(h("div",{className:"hl"},h("b",{},"Mobility"),h("div",{className:"pl"},h("span",{},n+" of "+MOB[pl.mob].length))))}
+return r}
+function extHas(x){return x.t==="Golf"?!!(x.k||x.c||x.n):x.t==="Custom"?!!(x.a||x.c||x.n):!!(x.s&&hasData(x))}
+function hasData(e){return !!(e&&((e.ext||[]).some(extHas)||e.c||e.r||e.a||e.k||e.n||Object.values(e.m||{}).some(Boolean)||Object.values(e.x||{}).some(x=>x.d||fmt(x))))}
 function copyBk(){const t=JSON.stringify(S),a=document.getElementById("bk");a.value=t;a.select();try{navigator.clipboard.writeText(t).then(()=>status("Backup copied"),()=>status("Select the text and copy it"))}catch(e){status("Select the text and copy it")}}
-function restoreBk(){try{const o=JSON.parse(document.getElementById("bk").value);if(!o||!o.s)throw 0;if(!confirm("Replace everything on this device with this backup?"))return;S={s:o.s};save();render()}catch(e){status("That doesn’t look like a backup")}}
-function history(){const root=h("div");
-const ds=Object.keys(S.s).filter(d=>hasData(S.s[d])&&(hf==="All"||sessOf(d)===hf)).sort().reverse();
-root.append(h("h1",{},"History"),h("div",{className:"sub"},ds.length+(ds.length===1?" session":" sessions")+(hf==="All"?" logged":" · "+(NAMES[hf]||hf))),
+function restoreBk(){try{const o=JSON.parse(document.getElementById("bk").value);if(!o||!o.s)throw 0;if(!confirm("Replace everything on this device with this backup?"))return;S={s:o.s};Object.values(S.s).forEach(e=>(e.ext||[]).forEach(x=>{if(x.t==="Other")x.t="Custom"}));save();render()}catch(e){status("That doesn’t look like a backup")}}
+function history(){const root=h("div"),gf=hf==="Golf";
+const ago=n=>{const t=new Date();t.setDate(t.getDate()-n);return t.toLocaleDateString("en-CA")};
+const gl=[];Object.keys(S.s).forEach(d=>{const e=S.s[d];if(sessOf(d)==="Golf"&&(e.k||e.c||e.n))gl.push({d,m:+e.c||0});(e.ext||[]).forEach(x=>{if(x.t==="Golf"&&extHas(x))gl.push({d,m:+x.c||0})})});
+const gd=new Set(gl.map(g=>g.d));
+const ds=Object.keys(S.s).filter(d=>{if(gf)return gd.has(d);const e=S.s[d];return hasData(e)&&(hf==="All"||sessOf(d)===hf||(e.ext||[]).some(x=>x.t==="Session"&&x.s===hf&&extHas(x)))}).sort().reverse();
+root.append(h("h1",{},"History"),h("div",{className:"sub"},gf?gl.length+(gl.length===1?" practice":" practices")+" logged":ds.length+(ds.length===1?" session":" sessions")+(hf==="All"?" logged":" · "+(NAMES[hf]||hf))),
 h("div",{className:"fl"},["All"].concat(Object.keys(PLAN).filter(k=>k!=="Rest")).map(k=>h("button",{className:"fc"+(k===hf?" on":""),on:{click:()=>{hf=k;render()}}},k==="All"?"All":NAMES[k]||k))));
+if(gf){const st=(lab,a)=>h("div",{className:"stat"},h("b",{},String(a.length)),h("span",{},lab),h("div",{className:"mu"},a.reduce((t,g)=>t+g.m,0)+" min"));root.append(h("div",{className:"stats"},st("Last 7 days",gl.filter(g=>g.d>=ago(6))),st("Last 30 days",gl.filter(g=>g.d>=ago(29))),st("All time",gl)))}
 if(!ds.length)root.append(h("div",{className:"card empty"},"Nothing here yet. Log a session and it will show up."));
-ds.forEach((d,i)=>{const e=S.s[d],k=sessOf(d),pl=PLAN[k],m=META[k],b=h("div",{className:"hb"});
-(pl.ex||[]).forEach(x=>{const v=e.x[x[0]];if(v&&(fmt(v)||v.d)){const a=fa(v);b.append(h("div",{className:"hl"},h("b",{},x[1]),h("div",{className:"pl"},(a.length?a:["done"]).map(t=>h("span",{},t)))))}});
-if(pl.act){const t=[e.a,e.c?e.c+" min":"",e.r?e.r+(e.r===1?" round":" rounds"):""].filter(Boolean).join(" · ");if(t)b.append(h("div",{className:"hl"},h("b",{},"Cardio"),h("div",{className:"pl"},h("span",{},t))))}
-if(pl.mob){const n=Object.values(e.m||{}).filter(Boolean).length;if(n)b.append(h("div",{className:"hl"},h("b",{},"Mobility"),h("div",{className:"pl"},h("span",{},n+" of "+MOB[pl.mob].length))))}
-const dt=new Date(d+"T12:00:00"),cnt=b.children.length;
-const det=h("details",{className:"card",vars:{"--c1":m[1],"--c2":m[2]}},h("summary",{},h("div",{className:"db"},h("small",{},dt.toLocaleDateString(undefined,{weekday:"short"}).toUpperCase()),h("b",{},String(dt.getDate()))),h("div",{className:"sm"},h("b",{},NAMES[k]||k),h("span",{},dt.toLocaleDateString(undefined,{month:"short",day:"numeric"})+" · "+cnt+(cnt===1?" item":" items"))),h("i",{className:"chev"})),b);det.open=i===0;root.append(det)});
+ds.forEach((d,i)=>{const e=S.s[d],k=sessOf(d),b=h("div",{className:"hb"}),xs=(e.ext||[]).filter(extHas);let ttl,mk;
+if(gf){if(k==="Golf")rowsFor("Golf",e).forEach(r=>b.append(r));xs.filter(x=>x.t==="Golf").forEach(x=>b.append(golfRow(x)));ttl="Golf";mk="Golf"}
+else{const own=rowsFor(k,e);own.forEach(r=>b.append(r));
+xs.forEach(x=>{if(x.t==="Golf")b.append(golfRow(x));else if(x.t==="Custom")b.append(customRow(x));else{b.append(h("div",{className:"hl sh"},h("b",{},"+ "+(NAMES[x.s]||x.s))));rowsFor(x.s,x).forEach(r=>b.append(r))}});
+if(own.length){ttl=NAMES[k]||k;mk=k}else{const f=xs[0];ttl=f.t==="Golf"?"Golf":f.t==="Custom"?(f.a||"Extra training"):(NAMES[f.s]||f.s);mk=f.t==="Golf"?"Golf":f.t==="Custom"?"Other":f.s}}
+const m=META[mk],dt=new Date(d+"T12:00:00"),cnt=b.querySelectorAll(".hl:not(.sh)").length;
+const det=h("details",{className:"card",vars:{"--c1":m[1],"--c2":m[2]}},h("summary",{},h("div",{className:"db"},h("small",{},dt.toLocaleDateString(undefined,{weekday:"short"}).toUpperCase()),h("b",{},String(dt.getDate()))),h("div",{className:"sm"},h("b",{},ttl),h("span",{},dt.toLocaleDateString(undefined,{month:"short",day:"numeric"})+" · "+cnt+(cnt===1?" item":" items"))),h("i",{className:"chev"})),b);det.open=i===0;root.append(det)});
 root.append(h("details",{className:"card"},h("summary",{},h("div",{className:"sm"},h("b",{},"Backup")),h("i",{className:"chev"})),h("div",{className:"hb"},h("div",{className:"mu",style:"margin-bottom:10px"},"Your log lives only on this device. Copy a backup now and then and paste it into Notes. To restore, paste it below."),h("textarea",{id:"bk",rows:3,placeholder:"Backup text appears here"}),h("div",{className:"row",style:"margin:10px 0"},h("button",{className:"p",on:{click:copyBk}},"Copy backup"),h("button",{className:"p",on:{click:restoreBk}},"Restore")))));
 return root}
-function render(){document.getElementById("app").replaceChildren(tab==="today"?today():history());prog();window.scrollTo(0,0)}
+function render(keep){document.getElementById("app").replaceChildren(tab==="today"?today():history());if(jump){const el=document.getElementById("jump");jump=null;if(el&&el.scrollIntoView)el.scrollIntoView({block:"start"})}else if(!keep)window.scrollTo(0,0)}
 document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{tab=b.dataset.t;document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));render()}));
 render();status("Saved on this device");
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
