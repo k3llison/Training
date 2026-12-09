@@ -67,7 +67,7 @@ details[open]>summary .chev{transform:rotate(225deg);margin-bottom:-2px}
 .hl{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:10px 0;border-top:1px solid var(--bd)}.hl b{font-size:14px;font-weight:600}
 .pl{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end}.pl span{font-size:13px;font-weight:600;background:var(--in);border-radius:10px;padding:3px 8px;font-variant-numeric:tabular-nums}
 .empty{text-align:center;padding:36px 16px;color:var(--mu)}
-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(340px,calc(100% - 32px));display:flex;gap:4px;padding:6px;border-radius:26px;background:var(--nav);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 8px 30px rgba(0,0,0,.18),0 0 0 1px var(--bd)}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(390px,calc(100% - 32px));display:flex;gap:4px;padding:6px;border-radius:26px;background:var(--nav);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 8px 30px rgba(0,0,0,.18),0 0 0 1px var(--bd)}
 nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;border-radius:20px;padding:8px 4px;font-size:11px;font-weight:700;color:var(--mu);transition:.2s}
 nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 nav button.on{color:#fff;background:linear-gradient(135deg,var(--ac),var(--ac2))}
@@ -75,6 +75,18 @@ nav button.on{color:#fff;background:linear-gradient(135deg,var(--ac),var(--ac2))
 .hero .hx{position:absolute;top:14px;right:14px;z-index:2;background:rgba(255,255,255,.25);color:#fff}
 .hl.sh b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
 #jump{scroll-margin-top:12px}
+.swb{flex:none;border:0;width:34px;height:34px;border-radius:50%;background:var(--in);color:var(--mu);font-size:17px;font-weight:700}.swb.on{background:var(--ring);color:var(--ac)}
+.card.skipped .exb{display:none}.card.skipped{opacity:.6}.card.skipped .row{align-items:center}.card.wu{padding:0}.card.wu .fc.on{background:linear-gradient(135deg,var(--ac,#5b6cff),#8b5cf6);color:#fff}.card.wu>summary{padding:14px}.card.wu .hb{padding:0 14px 14px}.wus{font-size:13px;text-align:right}.rs{margin-left:6px}
+.swp{margin-top:10px;padding:10px 12px;border-radius:14px;background:var(--in);font-size:13px}.swp .kinds{margin-top:8px}.swp .kinds .fc{background:var(--card);box-shadow:0 0 0 1px var(--bd)}
+.pe-slot .x:disabled{opacity:.3}.pe-slot .row .x{margin-left:2px}
+.pe-var{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--bd);margin-top:10px}.pe-var .fc{padding:6px 14px;font-size:13px}
+.pe-form,.pe-panel{background:var(--in);border-radius:14px;padding:12px;margin:0 0 10px;display:flex;flex-direction:column;gap:10px}.pe-panel{margin:10px 0 0}
+.pe-form input,.pe-form select,.pe-panel input,.pe-panel select{background:var(--card);border:1.5px solid var(--bd)}
+.pe-panel .kinds .fc{background:var(--card);box-shadow:0 0 0 1px var(--bd)}
+.pe-f{display:flex;flex-direction:column;gap:4px}.pe-g{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.pe-c{display:flex;align-items:center;gap:10px;font-size:14px}.pe-c input{width:24px;height:24px}
+.pe-add{width:100%;margin-top:10px;border:1.5px dashed var(--bd);background:transparent;border-radius:14px;padding:10px;font-weight:700;color:var(--ac)}
+button:disabled{opacity:.45}
 .spk{width:84px;height:26px;margin-left:auto}.spk polyline{fill:none;stroke:var(--ac);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.spk circle{fill:var(--ac)}
 .chips{align-items:center}.chip.pr{background:linear-gradient(135deg,#f59e0b,#f97316);color:#fff}
 .fill{border:0;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:700;background:var(--in);color:var(--ac)}
@@ -110,7 +122,7 @@ nav button.on{color:#fff;background:linear-gradient(135deg,var(--ac),var(--ac2))
 </style></head><body>
 <div id="app"></div>
 <div id="st" class="mu"></div>
-<nav><button data-t="today" class="on"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Today</button><button data-t="history"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>History</button></nav>
+<nav><button data-t="today" class="on"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Today</button><button data-t="history"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>History</button><button data-t="plan"><svg viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>Plan</button></nav>
 <script>
 const MOB={
 Push:["Thoracic extension on roller","Thread the needle","Doorway pec stretch","Wall slides","Band pass-throughs","Wrist stretch","TRX chest stretch (lean forward, arms wide)"],
@@ -161,7 +173,30 @@ Legs:[["b",V("sq","Squat (Smith)",8,12,5,2,55,11),V("fsq","Front squat (Smith)",
 ["w",BW("spl","Side plank",30,60,2,{...TS,r:30}),BW("trxsp","TRX side plank",20,45,2,TS)]]};
 const AV={};Object.values(SL).forEach(a=>a.forEach(x=>x.slice(1).forEach(v=>AV[v.key]=v)));
 SL.Abs=[["w",AV.vup,BW("hlr","Hanging leg raise",8,15,3)],["w",V("cc","Cable crunch (rope)",12,20,5,2,70,20),AV.dc],["w",AV.rci,BW("dbug","Dead bug",10,20,2)],["w",AV.pal,AV.trxfo],["w",AV.spl,AV.trxsp],["w",AV.trxpk,BW("trxmc","TRX mountain climber",20,40,2,{st:5})]];
-const NM={cc:"Rope cable crunch"};Object.values(SL).forEach(a=>a.forEach(x=>x.slice(1).forEach(v=>NM[v.key]=v.name)));
+Object.values(SL).forEach(a=>a.forEach(x=>x.slice(1).forEach(v=>{AV[v.key]=v})));
+const LIB=[
+V("mcp","Machine chest press",6,10,5,2),V("idp","Incline DB press",6,10,5,2),V("pdk","Pec deck",10,15,5,2),BW("pu","Push-up",10,25,2),
+V("ssp","Smith shoulder press",6,10,5,2),V("lmp","Landmine press",8,12,5,2),BW("ppu","Pike push-up",6,15,2),
+V("mlr","Machine lateral raise",12,20,5,2),V("lln","Leaning DB lateral raise",12,20,2.5,2),
+V("skc","EZ-bar skull crusher",8,12,5,2),BW("dip","Bench dip",10,20,2),
+BW("mbp","Med ball chest pass",8,12,3),BW("brj","Broad jump",3,6,3),BW("jsq","Jump squat",5,8,3),
+BW("hkr","Hanging knee raise",10,20,2),BW("plk","Plank",30,60,2,TS),BW("awr","Ab wheel rollout",6,12,2),V("cwc","Cable woodchop",10,15,5,2),
+V("ulp","Underhand lat pulldown",6,10,5,2),V("sap","Straight-arm pulldown",10,15,5,2),
+V("scr","Seated cable row",8,12,5,2),V("csr","Chest-supported DB row",8,12,5,2),
+V("rpd","Reverse pec deck",12,20,5,2),V("fpl","Face pull (cable)",12,20,5,2),V("drd","DB rear delt fly",12,20,2.5,2),
+V("ccu","Cable curl",8,12,5,2),V("ezc","EZ-bar curl",6,10,5,2),V("icu","Incline DB curl",8,12,2.5,2),
+V("hks","Hack squat",8,12,10,2),V("gbs","Goblet squat",8,12,5,2),V("lex","Leg extension",10,15,5,2),V("wl","Walking lunge (DB)",10,15,5,2),V("stu","Step-up (DB)",8,12,5,2),
+V("llc","Lying leg curl",8,12,5,2),V("gbr","Glute bridge",10,15,5,2),V("hth","Hip thrust (Smith)",8,12,10,2),
+V("scal","Seated calf raise",10,15,5,2),V("lpc","Leg-press calf raise",10,15,10,2),V("slc","Single-leg calf raise",10,15,5,2)];
+LIB.forEach(v=>{if(!AV[v.key])AV[v.key]=v});
+const NM={};Object.values(AV).forEach(v=>NM[v.key]=v.name);
+const GL={chest:"Chest",shoulders:"Shoulders",lateral:"Side delts",triceps:"Triceps",powerU:"Upper-body power",rear:"Rear delts",biceps:"Biceps",lats:"Lats",rows:"Back rows",quads:"Quads & glutes",hams:"Hamstrings & glutes",calves:"Calves",powerL:"Lower-body power",coreF:"Abs",coreS:"Core stability"};
+const GRP={chest:["inc","dbf","fly","trxcp","mcp","idp","pdk","pu"],shoulders:["shp","dsp","ssp","lmp","ppu"],lateral:["lat","dlr","mlr","lln"],triceps:["tri","trxte","oh","coh","skc","dip"],powerU:["slam","epu","trxap","mbp"],rear:["rfly","trxt","rpd","fpl","drd"],biceps:["cur","ham","trxbc","ccu","ezc","icu"],lats:["lpd","ngp","chin","ulp","sap"],rows:["row","trxr","dbr","scr","csr"],quads:["sq","fsq","lp","slp","sps","bss","trxsl","hks","gbs","lex","wl","stu"],hams:["lc","trxhc","llc","gbr","hth"],calves:["cr","scal","lpc","slc"],powerL:["jmp","kbs","brj","jsq"],coreF:["vup","hlr","cc","dc","rci","hkr","trxpk"],coreS:["pal","trxfo","spl","trxsp","plk","awr","dbug","trxmc","cwc"]};
+const GR={};Object.keys(GRP).forEach(g=>GRP[g].forEach(k=>GR[k]=g));
+const getV=k=>(S.cx&&S.cx[k])||AV[k]||null;
+const gOf=k=>(S.cx&&S.cx[k]&&S.cx[k].g)||GR[k]||null;
+const nmOf=k=>{const v=getV(k);return v?v.name:k};
+function cands(k,taken){const g=gOf(k);if(!g)return[];const ks=(GRP[g]||[]).slice();Object.keys(S.cx||{}).forEach(x=>{if(S.cx[x].g===g&&!ks.includes(x))ks.push(x)});return ks.filter(x=>x!==k&&!taken.has(x)&&getV(x))}
 const WU={Push:["5 min easy row or bike","Doorway pec 30s/side, cross-body shoulder 30s/side","Band pull-aparts, scap push-ups, TRX Y-T-W"],Pull:["5 min easy row or bike","Lat reach 30s/side, wall biceps 30s/side","Scap pull-ups, band pull-aparts, cat-cow, TRX Y-T-W"],Legs:["5 min bike or incline walk","Couch stretch 30s/side, calf stretch 30s/side","Leg swings, glute bridges, ankle rocks, TRX squat"]};
 WU.Abs=["3–5 min easy bike or row","Couch stretch 30s/side, child’s pose 30s","Cat-cow, dead bug, bird dog"];
 const PH=[["Base","Leave about 2 reps in the tank."],["Build","Beat last week. 1–2 reps in the tank."],["Build","Beat last week. About 1 rep in the tank."],["Peak","Push the last set to failure. Rest-pause or drop sets are fine."],["Deload","Lighter weight and half the sets. Stop 3 reps short of failure."]];
@@ -190,7 +225,9 @@ const dn=d=>Math.round(new Date(d+"T12:00:00")/864e5),mon=d=>dn(d)-((new Date(d+
 function tw(){if(!twC){const st=mon(S.st),z=new Set();Object.keys(S.s).forEach(d=>{if(hasData(S.s[d])&&mon(d)>=st)z.add(mon(d))});twC=[...z].sort((a,b)=>a-b)}return twC}
 function ph(d){const m=mon(d),w=tw().filter(x=>x<m).length+1,p=(w-1)%5;return{w,p,b:Math.floor((w-1)/5),dl:p===4,n:PH[p][0],cue:PH[p][1]}}
 function restart(e){S.st=tdy();S.ease=e?tdy():undefined;S.dm=undefined;twC=null;save();render()}
-const exs=(sess,p)=>SL[sess].map(s=>{const a=s.slice(1),L=a.length;return a[s[0]==="b"?((p.b%L)+L)%L:s[0]==="w"?(((p.w-1)%L)+L)%L:0]});
+function slotsOf(sess){return(S.plan&&S.plan[sess])||SL[sess]}
+function mut(sess){S.plan=S.plan||{};return S.plan[sess]=S.plan[sess]||JSON.parse(JSON.stringify(SL[sess]))}
+const exs=(sess,p)=>slotsOf(sess).map(s=>{const a=s.slice(1),L=a.length;return L?a[s[0]==="b"?((p.b%L)+L)%L:s[0]==="w"?(((p.w-1)%L)+L)%L:0]:null}).filter(Boolean);
 function lastTop(key){for(const d of Object.keys(S.s).filter(d=>d<date&&!ph(d).dl).sort().reverse()){const e=S.s[d];for(const c of [e.x||{}].concat((e.ext||[]).filter(i=>i.t==="Session").map(i=>i.x||{}))){const t=c[key]&&ss(c[key]).find(t=>t.w||t.r);if(t)return{w:parseFloat(t.w)||0,r:parseFloat(t.r)||0}}}return null}
 function tgt(v,p){const h=lastTop(v.key);let w,r;
 if(h&&h.r){const st=v.st||1;if(h.r>=v.hi&&v.inc){w=h.w+v.inc;r=v.lo}else{w=h.w;r=h.r<v.lo?v.lo:v.inc?Math.min(h.r+1,v.hi):h.r+st}}
@@ -211,7 +248,7 @@ function tick(){const ms=rtEnd-Date.now(),t=document.getElementById("rtt");if(ms
 function startRest(v){const sec=v.bw&&!v.wt?45:(v.inc&&v.lo<=10?120:75);rtEnd=Date.now()+sec*1000;
 if(!rtEl){rtEl=h("div",{className:"rt"},h("span",{id:"rtt"}),h("button",{on:{click:()=>{rtEnd+=15000;if(rtEl.classList.contains("go"))return;tick()}}},"+15"),h("button",{on:{click:stopRest}},"Skip"));document.body.append(rtEl)}
 rtEl.classList.remove("go");rtEl.style.display="flex";clearInterval(rtI);rtI=setInterval(tick,250);tick()}
-function exCard(v,R,W,upd,p){const bo=v.bw&&!v.wt,n=p.dl?Math.max(1,Math.ceil(v.n/2)):v.n,o=p.dl?"":v.o,key=v.key,rec=R().x[key]||{},arr=ss(rec),l=last(key),t=tgt(v,p),rows=[],ins=[],hs=hist(key,v),best=Math.max(0,...hs);
+function exCard(v,R,W,upd,p,o0,taken){o0=o0||v;taken=taken||new Set();const bo=v.bw&&!v.wt,n=p.dl?Math.max(1,Math.ceil(v.n/2)):v.n,o=p.dl?"":v.o,key=v.key,rec=R().x[key]||{},arr=ss(rec),l=last(key),t=tgt(v,p),rows=[],ins=[],hs=hist(key,v),best=Math.max(0,...hs);
 const pr=h("span",{className:"chip pr",style:"display:none"},"New best");
 const chk=()=>{const m=Math.max(0,...ss(R().x[key]||{}).map(q=>mt(q,v)));pr.style.display=best>0&&m>best?"":"none"};
 for(let i=0;i<n;i++){const s=arr[i]||{},dr=o==="d"&&i===n-1;
@@ -220,12 +257,36 @@ const ri=h("input",{type:"text",inputMode:"decimal",placeholder:v.o==="s"?"Secon
 ins.push([wi,ri,dr]);rows.push(h("div",{className:"in2"+(bo?" one":"")},h("div",{className:"sn"+(dr?" dr":"")},dr?"DROP":String(i+1)),wi||"",ri))}
 const fill=()=>{ins.forEach(([wi,ri,dr],i)=>{if(dr)return;if(wi&&!wi.value&&t.w){wi.value=t.w;setS(W,key,i,"w",String(t.w))}if(!ri.value){ri.value=t.r;setS(W,key,i,"r",String(t.r))}});chk()};
 const tt=t?"Target "+(t.w?t.w+" × "+t.r:t.r+(v.o==="s"?" sec":" reps")):"Pick a weight for "+v.lo+"–"+v.hi+" reps";
-const card=h("div",{className:"card ex"+(rec.d?" done":"")},h("div",{className:"row"},h("div",{className:"sp"},h("div",{className:"en"},v.name),h("div",{className:"ed"},n+" · "+v.lo+"–"+v.hi)),h("input",{type:"checkbox",checked:!!rec.d,on:{change:e=>{e.target.closest(".ex").classList.toggle("done",e.target.checked);const c=W();(c.x[key]=c.x[key]||{}).d=e.target.checked;save();upd()}}})),
-h("div",{className:"chips"},h("span",{className:"chip t"},tt),l?h("span",{className:"chip l"},"Last "+l):"",pr,t?h("button",{className:"fill",on:{click:fill}},"Fill target"):"",hs.length>1?spark(hs.slice(-10)):""),v.tip?h("div",{className:"tip"},v.tip):"",rows,
-h("input",{type:"text",placeholder:"Notes (optional)",value:rec.note||"",style:"margin-top:10px",on:{input:e=>{const c=W();(c.x[key]=c.x[key]||{}).note=e.target.value;save()}}}));
+const swp=o0.key!==v.key,gk=gOf(v.key)||gOf(o0.key),panel=h("div",{className:"swp",style:"display:none"});
+const apply=k=>{const c=W();c.sw=c.sw||{};if(k===o0.key)delete c.sw[o0.key];else c.sw[o0.key]=k;save();rr()};
+const fillPanel=()=>{panel.replaceChildren(h("div",{className:"mu"},"Works the same muscles. Today only."));const w=h("div",{className:"kinds"});
+if(swp)w.append(h("button",{className:"fc",on:{click:()=>apply(o0.key)}},"↩ "+nmOf(o0.key)+" (original)"));
+cands(v.key,taken).filter(k=>k!==o0.key).forEach(k=>w.append(h("button",{className:"fc",on:{click:()=>apply(k)}},nmOf(k))));
+if(!w.children.length)w.append(h("div",{className:"mu"},"No alternatives listed for this one."));panel.append(w)};
+const sb=gk?h("button",{className:"swb"+(swp?" on":""),title:"Swap exercise","aria-label":"Swap exercise",on:{click:()=>{if(panel.style.display==="none"){fillPanel();panel.style.display="block"}else panel.style.display="none"}}},"⇄"):"";
+const sk=!!rec.sk;
+const mark=(d,k)=>{const c=W(),r=(c.x[key]=c.x[key]||{});r.d=d;if(k)r.sk=true;else delete r.sk;save();rr()};
+const rs=swp?h("button",{className:"swb",title:"Restore original","aria-label":"Restore original exercise",on:{click:()=>apply(o0.key)}},"↩"):"";
+const skb=h("button",{className:"swb skb"+(sk?" on":""),title:sk?"Undo skip":"Skip","aria-label":sk?"Undo skip":"Skip exercise",on:{click:()=>mark(false,!sk)}},sk?"↺":"✕");
+const card=h("div",{className:"card ex"+(rec.d?" done":"")+(sk?" skipped":"")},h("div",{className:"row"},h("div",{className:"sp"},h("div",{className:"en"},v.name),h("div",{className:"ed"},sk?"Skipped today":n+" · "+v.lo+"–"+v.hi)),sk?"":sb,sk?"":rs,skb,sk?"":h("input",{type:"checkbox",checked:!!rec.d,on:{change:e=>{e.target.closest(".ex").classList.toggle("done",e.target.checked);const c=W();(c.x[key]=c.x[key]||{}).d=e.target.checked;save();upd()}}})),sk?"":panel,
+h("div",{className:"exb"},
+h("div",{className:"chips"},h("span",{className:"chip t"},tt),l?h("span",{className:"chip l"},"Last "+l):"",pr,t?h("button",{className:"fill",on:{click:fill}},"Fill target"):"",hs.length>1?spark(hs.slice(-10)):""),v.tip?h("div",{className:"tip"},v.tip):"",swp?h("div",{className:"tip"},"Swapped from "+nmOf(o0.key)+" (today only)"):"",rows,
+h("input",{type:"text",placeholder:"Notes (optional)",value:rec.note||"",style:"margin-top:10px",on:{input:e=>{const c=W();(c.x[key]=c.x[key]||{}).note=e.target.value;save()}}})));
 chk();return card}
-function wuCard(sess,R,W){const c=R().wu||{};return h("div",{className:"card"},h("div",{className:"en"},"Warm-up"),[["c","Cardio"],["s","Static stretch"],["a","Active stretch"]].map(([k,l],i)=>{const f=(q,val)=>{const w=W();w.wu=w.wu||{};(w.wu[k]=w.wu[k]||{})[q]=val;save()};
-return h("div",{style:"margin-top:14px"},h("div",{className:"row"},h("b",{className:"sp"},l),h("input",{type:"number",inputMode:"numeric",placeholder:"min",value:(c[k]||{}).m||"",style:"max-width:84px;text-align:center",on:{input:e=>f("m",+e.target.value)}})),h("div",{className:"mu"},"Try: "+WU[sess][i]),h("input",{type:"text",placeholder:"Details",value:(c[k]||{}).d||"",style:"margin-top:6px",on:{input:e=>f("d",e.target.value)}}))}))}
+function wuCard(sess,R,W){
+const NM={c:"Cardio",s:"Static stretch",a:"Active stretch"},ks=["c","s","a"],g=()=>R().wu||{};
+const on=k=>{const z=g()[k];return !!(z&&(z.on||z.m||z.d))};
+const sum=()=>{const c=g();if(c.sk)return"Skipped";const p=ks.filter(on).map(k=>NM[k]+(c[k].m?" "+c[k].m+"m":""));return p.length?p.join(" · "):"Tap to add"};
+const sm=h("span",{className:"mu wus"},sum()),body=h("div",{className:"hb"});
+const ed=f=>{const w=W();w.wu=w.wu||{};f(w.wu);save();draw()};
+function draw(){sm.textContent=sum();body.innerHTML="";const c=g();
+if(c.sk){body.append(h("div",{className:"mu"},"Warm-up skipped today."),h("button",{className:"fc",style:"margin-top:10px",on:{click:()=>ed(w=>{delete w.sk})}},"Undo skip"));return}
+body.append(h("div",{className:"kinds",style:"margin-top:0"},ks.map(k=>h("button",{className:"fc"+(on(k)?" on":""),on:{click:()=>ed(w=>{if(on(k))delete w[k];else w[k]=Object.assign(w[k]||{},{on:1})})}},NM[k]))));
+ks.filter(on).forEach(k=>{const z=c[k]||{},f=(q,val)=>{const w=W();w.wu=w.wu||{};(w.wu[k]=w.wu[k]||{})[q]=val;save();sm.textContent=sum()};
+body.append(h("div",{style:"margin-top:14px"},h("div",{className:"row"},h("b",{className:"sp"},NM[k]),h("input",{type:"number",inputMode:"numeric",placeholder:"min",value:z.m||"",style:"max-width:84px;text-align:center",on:{input:e=>f("m",+e.target.value)}})),h("div",{className:"mu"},"Try: "+WU[sess][ks.indexOf(k)]),h("input",{type:"text",placeholder:"Details",value:z.d||"",style:"margin-top:6px",on:{input:e=>f("d",e.target.value)}})))});
+body.append(h("button",{className:"fc",style:"margin-top:14px",on:{click:()=>ed(w=>{ks.forEach(k=>delete w[k]);w.sk=true})}},"✕ Skip warm-up"))}
+draw();
+return h("details",{className:"card wu"},h("summary",{},h("b",{className:"sp"},"Warm-up"),sm,h("i",{className:"chev"})),body)}
 function golfFields(R,W,hd){const c=R();return h("div",{className:"card gf"},hd||h("div",{className:"en"},"Practice"),h("div",{className:"kinds"},KINDS.map(k=>h("button",{className:"fc"+(c.k===k?" on":""),on:{click:ev=>{W().k=k;[...ev.target.parentNode.children].forEach(b=>b.classList.toggle("on",b===ev.target));save()}}},k))),
 h("div",{className:"row",style:"margin-top:12px"},h("span",{className:"mu sp"},"Minutes"),h("input",{type:"number",inputMode:"numeric",value:c.c||"",style:NUM,on:{input:ev=>{W().c=+ev.target.value;save()}}})),
 h("input",{type:"text",placeholder:"Notes (optional)",value:c.n||"",style:"margin-top:10px",on:{input:ev=>{W().n=ev.target.value;save()}}}))}
@@ -237,8 +298,8 @@ el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop");
 const c=h("div",{className:"cf"}),cols=["#ff7a45","#ff4d6d","#6366f1","#22c55e","#f59e0b","#06b6d4","#d946ef"];
 for(let i=0;i<48;i++){const p=h("i");p.style.cssText="left:"+Math.random()*100+"%;background:"+cols[i%7]+";--x:"+(Math.random()*160-80)+"px;--r:"+(Math.random()*720-360)+"deg;--d:"+(1.6+Math.random()*1.2)+"s;animation-delay:"+Math.random()*.35+"s";c.append(p)}
 document.body.append(c);setTimeout(()=>c.remove(),3400)}
-function block(sess,R,W,o){const pl=PLAN[sess],m=META[sess],out=[],pb=h("i"),pt=h("div",{className:"hp"}),p=ph(date),xs=pl.ex?exs(sess,p):[];
-let was=null,hero;const upd=()=>{const e=R();let n=0,t=0;xs.forEach(v=>{t++;if(e.x&&e.x[v.key]&&e.x[v.key].d)n++});if(pl.mob)MOB[pl.mob].forEach((_,i)=>{t++;if(e.m&&e.m[i])n++});const c=t>0&&n===t;pt.textContent=t?(c?"Workout complete":n+" of "+t+" done"):"";if(was!==null&&c&&!was)celebrate(hero);was=c;pb.style.width=t?(n/t*100)+"%":"0";pb.parentNode.style.display=t?"":"none"};
+function block(sess,R,W,o){const pl=PLAN[sess],m=META[sess],out=[],pb=h("i"),pt=h("div",{className:"hp"}),p=ph(date),sw=(R().sw)||{},xs=(pl.ex?exs(sess,p):[]).map(o0=>{const k=sw[o0.key],v=k&&getV(k);return{v:v||o0,o:o0}}),taken=new Set(xs.map(z=>z.v.key));
+let was=null,hero;const upd=()=>{const e=R();let n=0,t=0;xs.forEach(z=>{t++;if(e.x&&e.x[z.v.key]&&(e.x[z.v.key].d||e.x[z.v.key].sk))n++});if(pl.mob)MOB[pl.mob].forEach((_,i)=>{t++;if(e.m&&e.m[i])n++});const c=t>0&&n===t;pt.textContent=t?(c?"Workout complete":n+" of "+t+" done"):"";if(was!==null&&c&&!was)celebrate(hero);was=c;pb.style.width=t?(n/t*100)+"%":"0";pb.parentNode.style.display=t?"":"none"};
 out.push(hero=h("div",{className:"hero",vars:{"--c1":m[1],"--c2":m[2]}},h("div",{className:"hk"},o.label),h("div",{className:"ht"},NAMES[sess]||sess),h("div",{className:"hs"},m[0]),pl.ex?h("div",{className:"hw"},"Week "+p.w+" · "+p.n):"",pl.ex?h("div",{className:"hc"},p.cue):"",h("div",{className:"bar"},pb),pt,o.rm?h("button",{className:"x hx",title:"Remove",on:{click:o.rm}},"✕"):""));
 if(pl.golf)out.push(golfFields(R,W));
 if(pl.mins)out.push(minFields(R,W));
@@ -246,7 +307,7 @@ if(pl.ex)out.push(wuCard(sess,R,W));
 if(pl.cardio){const e=R(),c=h("div",{className:"card"},h("div",{},pl.cardio));
 if(pl.act)c.append(h("input",{type:"text",placeholder:"Activity (hike, run, bike…)",value:e.a||"",style:"margin-top:12px",on:{input:ev=>{W().a=ev.target.value;save()}}}),h("div",{className:"row",style:"margin-top:10px"},h("span",{className:"mu sp"},"Minutes done"),h("input",{type:"number",inputMode:"numeric",value:e.c||"",style:NUM,on:{input:ev=>{W().c=+ev.target.value;save()}}})),pl.rounds?h("div",{className:"row",style:"margin-top:10px"},h("span",{className:"mu sp"},"Rounds completed"),h("input",{type:"number",inputMode:"numeric",value:e.r||"",style:NUM,on:{input:ev=>{W().r=+ev.target.value;save()}}})):"");
 out.push(c)}
-xs.forEach(v=>out.push(exCard(v,R,W,upd,p)));
+xs.forEach(z=>out.push(exCard(z.v,R,W,upd,p,z.o,taken)));
 if(pl.mob)out.push(h("div",{className:"sec"},"Mobility"),h("div",{className:"card mob"},MOB[pl.mob].map((n,i)=>{const on=!!(R().m||{})[i];return h("label",{className:on?"on":""},h("input",{type:"checkbox",checked:on,on:{change:ev=>{ev.target.parentNode.classList.toggle("on",ev.target.checked);W().m[i]=ev.target.checked;save();upd()}}}),h("span",{},n))})));
 upd();return out}
 const rm=x=>()=>{if(!confirm("Remove this entry?"))return;const l=entry().ext;l.splice(l.indexOf(x),1);save();render(true)};
@@ -289,8 +350,8 @@ const minRow=(sess,x)=>h("div",{className:"hl"},h("div",{},h("b",{},NAMES[sess]|
 const customRow=x=>{const p=[x.c?x.c+" min":""].filter(Boolean);return h("div",{className:"hl"},h("div",{},h("b",{},x.a||"Other"),x.n?h("div",{className:"mu"},x.n):""),h("div",{className:"pl"},(p.length?p:["logged"]).map(t=>h("span",{},t))))};
 function rowsFor(sess,C){const pl=PLAN[sess],r=[];
 if(pl.ex){const wu=C.wu||{},ks=["c","s","a"],wm=ks.reduce((t,k)=>t+((wu[k]||{}).m||0),0),wd=ks.map(k=>(wu[k]||{}).d).filter(Boolean).join("; ");
-if(wm||wd)r.push(h("div",{className:"hl"},h("div",{},h("b",{},"Warm-up"),wd?h("div",{className:"mu"},wd):""),h("div",{className:"pl"},h("span",{},wm+" min"))));
-Object.keys(C.x||{}).forEach(k=>{const v=C.x[k];if(v&&(fmt(v)||v.d)){const a=fa(v);r.push(h("div",{className:"hl"},h("div",{},h("b",{},NM[k]||k),v.note?h("div",{className:"mu"},v.note):""),h("div",{className:"pl"},(a.length?a:["done"]).map(t=>h("span",{},t)))))}})}
+if(wu.sk)r.push(h("div",{className:"hl"},h("b",{},"Warm-up"),h("div",{className:"pl"},h("span",{},"skipped"))));else if(wm||wd)r.push(h("div",{className:"hl"},h("div",{},h("b",{},"Warm-up"),wd?h("div",{className:"mu"},wd):""),h("div",{className:"pl"},h("span",{},wm+" min"))));
+Object.keys(C.x||{}).forEach(k=>{const v=C.x[k];if(v&&(fmt(v)||v.d||v.sk)){const a=fa(v);r.push(h("div",{className:"hl"},h("div",{},h("b",{},nmOf(k)),v.note?h("div",{className:"mu"},v.note):""),h("div",{className:"pl"},(a.length?a:[v.sk?"skipped":"done"]).map(t=>h("span",{},t)))))}})}
 if(pl.golf&&(C.k||C.c||C.n))r.push(golfRow(C));
 if(pl.mins&&(C.c||C.n))r.push(minRow(sess,C));
 if(pl.act){const t=[C.a,C.c?C.c+" min":"",C.r?C.r+(C.r===1?" round":" rounds"):""].filter(Boolean).join(" · ");if(t)r.push(h("div",{className:"hl"},h("b",{},"Cardio"),h("div",{className:"pl"},h("span",{},t))))}
@@ -299,7 +360,7 @@ return r}
 function extHas(x){return x.t==="Golf"?!!(x.k||x.c||x.n):x.t==="Stretching"||x.t==="Meditation"?!!(x.c||x.n):x.t==="Custom"?!!(x.a||x.c||x.n):!!(x.s&&hasData(x))}
 function hasData(e){return !!(e&&((e.wu&&Object.values(e.wu).some(z=>z.m||z.d))||(e.ext||[]).some(extHas)||e.c||e.r||e.a||e.k||e.n||Object.values(e.m||{}).some(Boolean)||Object.values(e.x||{}).some(x=>x.d||fmt(x))))}
 function copyBk(){S.bk=tdy();const t=JSON.stringify(S),a=document.getElementById("bk");a.value=t;a.select();try{navigator.clipboard.writeText(t).then(()=>status("Backup copied"),()=>status("Select the text and copy it"))}catch(e){status("Select the text and copy it")}}
-function restoreBk(){try{const o=JSON.parse(document.getElementById("bk").value);if(!o||!o.s)throw 0;if(!confirm("Replace everything on this device with this backup?"))return;S={s:o.s,st:o.st||S.st,ease:o.ease,bk:o.bk};Object.values(S.s).forEach(e=>(e.ext||[]).forEach(x=>{if(x.t==="Other")x.t="Custom"}));save();render()}catch(e){status("That doesn’t look like a backup")}}
+function restoreBk(){try{const o=JSON.parse(document.getElementById("bk").value);if(!o||!o.s)throw 0;if(!confirm("Replace everything on this device with this backup?"))return;S=Object.assign({},o,{st:o.st||S.st});Object.values(S.s).forEach(e=>(e.ext||[]).forEach(x=>{if(x.t==="Other")x.t="Custom"}));save();render()}catch(e){status("That doesn’t look like a backup")}}
 const GROUPS=["Push","Pull","Legs","Abs","Intervals","Mobility","Long","Golf","Stretching","Meditation","Other"];
 function metric(sess,C){const pl=PLAN[sess]||{};if(pl.ex){const n=Object.values(C.x||{}).filter(v=>fmt(v)||v.d).length;return n+(n===1?" exercise":" exercises")}
 return [pl.act?C.a:"",sess==="Golf"?C.k:"",C.c?C.c+" min":"",C.r?C.r+(C.r===1?" round":" rounds"):""].filter(Boolean).join(" · ")||"logged"}
@@ -325,7 +386,49 @@ det.open=k===newest;root.append(det)});
 {const p=ph(tdy());root.append(h("div",{className:"card"},h("div",{className:"en"},"Program"),h("div",{className:"mu",style:"margin:4px 0 12px"},"Now: Week "+p.w+" · "+p.n+". Only weeks you train count toward the cycle, so time off doesn’t skip your build."),h("div",{className:"row"},h("button",{className:"p",on:{click:()=>confirm("Restart at Week 1?")&&restart(0)}},"Restart cycle"),h("button",{className:"p",on:{click:()=>confirm("Restart at Week 1 with weights about 10% lighter this week?")&&restart(1)}},"Restart, ease back in"))))}
 root.append(h("details",{className:"card"},h("summary",{},h("div",{className:"sm"},h("b",{},"Backup")),h("i",{className:"chev"})),h("div",{className:"hb"},h("div",{className:"mu",style:"margin-bottom:10px"},"Your log lives only on this device. Copy a backup now and then and paste it into Notes. To restore, paste it below."),h("textarea",{id:"bk",rows:3,placeholder:"Backup text appears here"}),h("div",{className:"row",style:"margin:10px 0"},h("button",{className:"p",on:{click:copyBk}},"Copy backup"),h("button",{className:"p",on:{click:restoreBk}},"Restore")))));
 return root}
-function render(keep){document.getElementById("app").replaceChildren(tab==="today"?today():history());if(jump){const el=document.getElementById("jump");jump=null;if(el&&el.scrollIntoView)el.scrollIntoView({block:"start"})}else if(!keep)window.scrollTo(0,0)}
+
+let pd="Push",pe=null,pa=null,pg="chest",cu={name:"",t:"w",n:2,lo:8,hi:12,inc:5};
+const rr=()=>{const y=window.scrollY;render(true);window.scrollTo(0,y)};
+const typOf=v=>v.o==="s"?"s":(v.bw&&!v.wt?"b":"w");
+const sumV=v=>v.n+" × "+v.lo+"–"+v.hi+(v.o==="s"?" sec":"")+(v.bw&&!v.wt?" · bodyweight":(v.inc?" · +"+v.inc+" lb":""));
+function setType(v,t){if(t==="w"){delete v.bw;delete v.wt;delete v.st;if(v.o==="s")delete v.o;delete v.w;delete v.r;if(!v.inc)v.inc=5}else{v.bw=1;delete v.wt;v.inc=0;v.st=t==="s"?5:1;v.w=0;v.r=v.lo;if(t==="s")v.o="s";else if(v.o)delete v.o}}
+function renameEx(v,val){if(!val.trim())return;v.name=val;S.cx=S.cx||{};S.cx[v.key]=Object.assign({},S.cx[v.key]||getV(v.key)||v,{key:v.key,name:val,g:gOf(v.key)})}
+const fld=(l,el)=>h("label",{className:"pe-f"},h("span",{className:"mu"},l),el);
+const numIn=(o,k,st)=>h("input",{type:"number",inputMode:"decimal",step:String(st||1),value:o[k]==null?"":o[k],on:{input:e=>{const x=parseFloat(e.target.value);if(x>=(k==="n"?1:0)){o[k]=k==="n"?Math.round(x):x;save()}}}});
+const typeSel=(t,fn)=>h("select",{on:{change:e=>fn(e.target.value)}},[["w","Weight × reps"],["b","Bodyweight reps"],["s","Timed (seconds)"]].map(([k,l])=>h("option",{value:k,selected:k===t},l)));
+function varForm(v){const t=typOf(v),sec=t==="s";
+return h("div",{className:"pe-form"},fld("Name",h("input",{type:"text",value:v.name,on:{input:e=>{renameEx(v,e.target.value);save()}}})),fld("Type",typeSel(t,k=>{setType(v,k);save();rr()})),
+h("div",{className:"pe-g"},fld("Sets",numIn(v,"n")),fld(sec?"Min seconds":"Min reps",numIn(v,"lo")),fld(sec?"Max seconds":"Max reps",numIn(v,"hi")),t==="w"?fld("Weight jump (lb)",numIn(v,"inc",.5)):""),
+t==="w"?h("label",{className:"pe-c"},h("input",{type:"checkbox",checked:v.o==="d",on:{change:e=>{if(e.target.checked)v.o="d";else delete v.o;save()}}}),h("span",{},"Last set is a drop set")):"")}
+function addPanel(target){const L=slotsOf(pd),have=new Set(target>=0&&L[target]?L[target].slice(1).map(v=>v.key):[]);
+const add=def=>{const a=mut(pd),d=JSON.parse(JSON.stringify(def));if(target>=0){a[target].push(d);if(a[target].length===3&&a[target][0]==="")a[target][0]="w"}else a.push(["",d]);pa=null;pe=null;save();rr()};
+const keys=(GRP[pg]||[]).slice();Object.keys(S.cx||{}).forEach(x=>{if(S.cx[x].g===pg&&!keys.includes(x))keys.push(x)});
+const btn=h("button",{className:"p",disabled:!cu.name.trim(),on:{click:()=>{const nm=cu.name.trim();if(!nm)return;const key="c"+Date.now().toString(36),def={key,name:nm,lo:cu.lo,hi:cu.hi,inc:cu.inc,n:cu.n};setType(def,cu.t);S.cx=S.cx||{};S.cx[key]=Object.assign({},def,{g:pg});cu={name:"",t:"w",n:2,lo:8,hi:12,inc:5};add(def)}}},"Add custom exercise");
+return h("div",{className:"pe-panel"},fld("Muscle group",h("select",{on:{change:e=>{pg=e.target.value;rr()}}},Object.keys(GL).map(k=>h("option",{value:k,selected:k===pg},GL[k])))),
+h("div",{className:"mu"},"Pick one:"),h("div",{className:"kinds",style:"margin-top:0"},keys.filter(k=>!have.has(k)&&getV(k)).map(k=>h("button",{className:"fc",on:{click:()=>add(getV(k))}},nmOf(k)))),
+h("div",{className:"mu",style:"margin-top:4px"},"Or create your own in this muscle group:"),
+fld("Name",h("input",{type:"text",placeholder:"Exercise name",value:cu.name,on:{input:e=>{cu.name=e.target.value;btn.disabled=!cu.name.trim()}}})),fld("Type",typeSel(cu.t,k=>{cu.t=k;rr()})),
+h("div",{className:"pe-g"},fld("Sets",numIn(cu,"n")),fld(cu.t==="s"?"Min seconds":"Min reps",numIn(cu,"lo")),fld(cu.t==="s"?"Max seconds":"Max reps",numIn(cu,"hi")),cu.t==="w"?fld("Weight jump (lb)",numIn(cu,"inc",.5)):""),btn)}
+function slotCard(s,si,N){const vs=s.slice(1),A=()=>mut(pd);
+const card=h("div",{className:"card pe-slot"},h("div",{className:"row"},h("b",{className:"sp"},"Exercise "+(si+1)),
+h("button",{className:"x",title:"Move up",disabled:si===0,on:{click:()=>{const a=A();[a[si-1],a[si]]=[a[si],a[si-1]];pe=null;pa=null;save();rr()}}},"▲"),
+h("button",{className:"x",title:"Move down",disabled:si===N-1,on:{click:()=>{const a=A();[a[si+1],a[si]]=[a[si],a[si+1]];pe=null;pa=null;save();rr()}}},"▼"),
+h("button",{className:"x",title:"Remove exercise",on:{click:()=>{if(!confirm("Remove this exercise from "+pd+"?"))return;A().splice(si,1);pe=null;pa=null;save();rr()}}},"✕")));
+if(vs.length>1)card.append(h("label",{className:"pe-f",style:"margin-top:10px"},h("span",{className:"mu"},"Rotation"),h("select",{on:{change:e=>{A()[si][0]=e.target.value;save();rr()}}},[["","Always the first one"],["w","Changes every week"],["b","Changes every 5-week block"]].map(([k,l])=>h("option",{value:k,selected:k===s[0]},l)))));
+vs.forEach((v,vi)=>{const id=si+"."+vi;
+card.append(h("div",{className:"pe-var"},h("div",{className:"sp"},h("b",{},v.name),h("div",{className:"mu"},sumV(v))),h("button",{className:"fc",on:{click:()=>{mut(pd);pe=pe===id?null:id;pa=null;rr()}}},pe===id?"Done":"Edit"),
+vs.length>1?h("button",{className:"x",title:"Remove this version",on:{click:()=>{if(!confirm("Remove "+v.name+" from this slot?"))return;A()[si].splice(vi+1,1);pe=null;save();rr()}}},"✕"):""));
+if(pe===id)card.append(varForm(v))});
+card.append(h("button",{className:"pe-add",on:{click:()=>{pa=pa===si?null:si;pe=null;pg=gOf(vs[0]&&vs[0].key)||pg;rr()}}},pa===si?"Cancel":"+ Add alternate exercise"));
+if(pa===si)card.append(addPanel(si));return card}
+function plan(){const root=h("div"),L=slotsOf(pd);
+root.append(h("h1",{},"Plan"),h("div",{className:"sub"},"Changes apply from your next session. Logged history stays."),h("div",{className:"fl"},["Push","Pull","Legs","Abs"].map(k=>h("button",{className:"fc"+(k===pd?" on":""),on:{click:()=>{pd=k;pe=null;pa=null;render()}}},k))));
+if(S.plan&&S.plan[pd]&&JSON.stringify(S.plan[pd])!==JSON.stringify(SL[pd]))root.append(h("div",{className:"card nudge sm"},h("div",{className:"nt"},pd+" is customized."),h("div",{className:"nb"},h("button",{className:"s",on:{click:()=>{if(!confirm("Reset "+pd+" to the default plan?"))return;delete S.plan[pd];pe=null;pa=null;save();rr()}}},"Reset"))));
+root.append(h("div",{className:"mu",style:"margin:4px 2px 8px"},"Each exercise is a slot. Add alternates to a slot and they rotate on the schedule you pick. Weights and targets carry over for any exercise you keep."));
+L.forEach((s,si)=>root.append(slotCard(s,si,L.length)));
+root.append(h("button",{className:"add",on:{click:()=>{pa=pa===-1?null:-1;pe=null;rr()}}},h("span",{},"+"),pa===-1?"Cancel":"Add exercise"));
+if(pa===-1)root.append(addPanel(-1));return root}
+function render(keep){document.getElementById("app").replaceChildren(tab==="today"?today():tab==="history"?history():plan());if(jump){const el=document.getElementById("jump");jump=null;if(el&&el.scrollIntoView)el.scrollIntoView({block:"start"})}else if(!keep)window.scrollTo(0,0)}
 document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{tab=b.dataset.t;document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));render()}));
 render();status("Saved on this device");
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
