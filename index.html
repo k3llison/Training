@@ -77,6 +77,28 @@ nav button.on{color:#fff;background:linear-gradient(135deg,var(--ac),var(--ac2))
 #jump{scroll-margin-top:12px}
 .swb{flex:none;border:0;width:34px;height:34px;border-radius:50%;background:var(--in);color:var(--mu);font-size:17px;font-weight:700}.swb.on{background:var(--ring);color:var(--ac)}
 .card.skipped .exb{display:none}.card.skipped{opacity:.6}.card.skipped .row{align-items:center}.card.wu{padding:0}.card.wu .fc.on{background:linear-gradient(135deg,var(--ac,#5b6cff),#8b5cf6);color:#fff}.card.wu>summary{padding:14px}.card.wu .hb{padding:0 14px 14px}.wus{font-size:13px;text-align:right}.rs{margin-left:6px}
+.cd .lab{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);margin:18px 0 8px}
+.tl{display:flex;gap:4px;margin-top:12px;font-size:12px;font-weight:600}.tl span{padding:9px 6px;border-radius:10px;text-align:center;background:var(--in);color:var(--mu)}.tl .w{flex:1}.tl .h{flex:3;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff}
+.acts{display:flex;flex-wrap:wrap;gap:8px}.cd .acts .fc{background:var(--in);box-shadow:none;padding:9px 15px}.cd .acts .fc.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff}
+.stp{display:flex;align-items:center;gap:10px}.stp button{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--in);color:var(--tx);font-size:24px;font-weight:600}.stp input{flex:1;min-width:0;text-align:center;font-size:26px;font-weight:800}
+.mbar{height:8px;border-radius:99px;background:var(--in);overflow:hidden;margin-top:12px}.mbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .25s}.mbar.met i{background:var(--ok)}
+.dots{display:flex;flex-wrap:wrap;gap:8px}.dots button{width:44px;height:44px;border-radius:50%;border:0;background:var(--in);color:var(--mu);font-weight:700;font-size:15px}.dots button.t{box-shadow:inset 0 0 0 2px var(--ring)}.dots button.on{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;box-shadow:none}
+.ce{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:cebg 3.4s ease forwards}
+@keyframes cebg{0%{background:rgba(10,12,24,0)}12%,78%{background:rgba(10,12,24,.5)}100%{background:rgba(10,12,24,0)}}
+.ces{color:#fff;font-weight:800;font-size:22px;text-align:center;padding:0 24px;margin-top:18px;opacity:0;animation:cin .5s ease var(--d,0s) forwards,cout .4s ease 2.8s forwards}.ces.cbg{font-size:26px}.ces.csm{font-size:16px;font-weight:600;opacity:0}
+@keyframes cin{from{opacity:0;transform:translateY(12px) scale(.9)}to{opacity:1;transform:none}}@keyframes cout{to{opacity:0}}
+.cet{position:absolute;left:0;right:0;top:calc(55% + 40px);text-align:center;color:#fff;font-weight:900;font-size:56px;letter-spacing:.04em;opacity:0;animation:cstamp .35s ease var(--d,0s) forwards,cout .4s ease 2.8s forwards}
+@keyframes cstamp{0%{opacity:0;transform:scale(2.4)}100%{opacity:1;transform:scale(1)}}
+.bb{position:absolute;left:50%;top:0;margin-left:-130px;width:260px;display:flex;align-items:center;justify-content:center;animation:bbd 3s ease-in forwards}
+.bp{display:block;border-radius:5px;background:linear-gradient(90deg,#3a4360,#11131c);box-shadow:inset 0 0 0 2px #596282;flex:none;margin:0 1px}.bs{display:block;height:10px;flex:1;background:linear-gradient(#cfd4e4,#7b839b);border-radius:3px}
+@keyframes bbd{0%{transform:translateY(-140px)}28%{transform:translateY(55vh)}34%{transform:translateY(calc(55vh - 26px))}40%,85%{transform:translateY(55vh)}100%{transform:translateY(55vh);opacity:0}}
+.fx{font-size:150px;line-height:1;animation:flx 2.6s ease forwards}
+@keyframes flx{0%{transform:scale(0) rotate(-25deg)}18%{transform:scale(1.35) rotate(8deg)}30%{transform:scale(1) rotate(-6deg)}42%{transform:scale(1.3) rotate(6deg)}54%{transform:scale(1.05) rotate(-4deg)}66%{transform:scale(1.25) rotate(4deg)}85%{transform:scale(1.1) rotate(0);opacity:1}100%{transform:scale(1.1);opacity:0}}
+.stm{border:6px solid #ef4444;color:#ef4444;font-weight:900;font-size:46px;letter-spacing:.08em;padding:6px 20px;border-radius:12px;transform:rotate(-8deg);background:rgba(255,255,255,.06);opacity:0;animation:stp .35s cubic-bezier(.2,1.4,.4,1) .15s forwards,cout .4s ease 2.8s forwards}
+@keyframes stp{0%{opacity:0;transform:rotate(-8deg) scale(3.2)}100%{opacity:1;transform:rotate(-8deg) scale(1)}}
+.pt{position:absolute;top:0;width:var(--s);height:var(--s);border-radius:50%;box-shadow:inset 0 0 0 4px rgba(255,255,255,.18);transform:translateY(-120px);animation:ptf 1.6s ease-in forwards}.pt::after{content:"";position:absolute;inset:36%;border-radius:50%;background:#e8ebf5}
+@keyframes ptf{0%{transform:translateY(-120px) rotate(0)}55%{transform:translateY(calc(100vh - var(--s) - 16px)) rotate(200deg)}70%{transform:translateY(calc(100vh - var(--s) - 56px)) rotate(240deg)}85%{transform:translateY(calc(100vh - var(--s) - 16px)) rotate(270deg)}92%{transform:translateY(calc(100vh - var(--s) - 28px)) rotate(275deg)}100%{transform:translateY(calc(100vh - var(--s) - 16px)) rotate(280deg)}}
+#app.shk{animation:shk .45s linear}@keyframes shk{0%,100%{transform:none}15%{transform:translate(-8px,5px)}30%{transform:translate(7px,-6px)}45%{transform:translate(-6px,-4px)}60%{transform:translate(5px,5px)}80%{transform:translate(-3px,2px)}}
 .swp{margin-top:10px;padding:10px 12px;border-radius:14px;background:var(--in);font-size:13px}.swp .kinds{margin-top:8px}.swp .kinds .fc{background:var(--card);box-shadow:0 0 0 1px var(--bd)}
 .pe-slot .x:disabled{opacity:.3}.pe-slot .row .x{margin-left:2px}
 .pe-var{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--bd);margin-top:10px}.pe-var .fc{padding:6px 14px;font-size:13px}
@@ -135,9 +157,9 @@ Push:{ex:1,mob:"Push"},
 Pull:{ex:1,mob:"Pull"},
 Legs:{ex:1,mob:"Legs"},
 Abs:{ex:1},
-Intervals:{cardio:"5 min easy warm-up, then 6–10 rounds of 1 min hard (RPE 8–9) / 90 sec easy, 5 min cooldown.",act:1,rounds:1},
-Mobility:{cardio:"Zone 2, 30–40 min at RPE 4–5, then the full mobility flow.",act:1,mob:"Mobility"},
-Long:{cardio:"Long easy aerobic, 45–60 min, RPE 4–5.",act:1},
+Intervals:{cardio:"5 min easy warm-up, then 6–10 rounds of 1 min hard (RPE 8–9) / 90 sec easy, 5 min cooldown.",act:1,rounds:1,tg:[25,35],rd:[6,10]},
+Mobility:{cardio:"Zone 2, 30–40 min at RPE 4–5, then the full mobility flow.",act:1,mob:"Mobility",tg:[30,40]},
+Long:{cardio:"Long easy aerobic, 45–60 min, RPE 4–5.",act:1,tg:[45,60]},
 Golf:{golf:1},
 Stretching:{mins:1},
 Meditation:{mins:1},
@@ -292,21 +314,48 @@ h("div",{className:"row",style:"margin-top:12px"},h("span",{className:"mu sp"},"
 h("input",{type:"text",placeholder:"Notes (optional)",value:c.n||"",style:"margin-top:10px",on:{input:ev=>{W().n=ev.target.value;save()}}}))}
 function minFields(R,W,hd){const c=R();return h("div",{className:"card"},hd||h("div",{className:"en"},"Session"),h("div",{className:"row",style:"margin-top:12px"},h("span",{className:"mu sp"},"Minutes"),h("input",{type:"number",inputMode:"numeric",value:c.c||"",style:NUM,on:{input:ev=>{W().c=+ev.target.value;save()}}})),
 h("input",{type:"text",placeholder:"Notes (optional)",value:c.n||"",style:"margin-top:10px",on:{input:ev=>{W().n=ev.target.value;save()}}}))}
-function celebrate(el){const t=h("div",{className:"toast"},"Workout complete. Nice work.");document.body.append(t);setTimeout(()=>t.remove(),2600);
-if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+const LINES={Push:["Chest day: destroyed.","Shirts fear you now."],Pull:["Back day: built different.","Door frames are now a concern."],Legs:["Leg day: survived.","Stairs are now a negotiation."],Abs:["Core: rock solid.","Sneeze-proof."],Intervals:["Lungs: on fire.","The hard part is done."],Mobility:["Loose and dangerous."],Long:["Miles banked."],Golf:["Fairway menace."],_:["Absolutely jacked.","Rest of the day: unlocked.","Future you says thanks.","Another one in the books.","Zero excuses detected."]};
+let lastCe=-1;
+const statOf=e=>{let v=0,rp=0;Object.values(e.x||{}).forEach(x=>(x.sets||[]).forEach(z=>{const w=parseFloat(z.w),r=parseFloat(z.r);if(r>0)rp+=r;if(w>0&&r>0)v+=w*r}));return v?Math.round(v).toLocaleString()+" lb lifted today":e.c?e.c+" min logged today":rp?rp+" reps today":""};
+function celebrate(el,sess,stat){const calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+const pool=(LINES[sess]||[]).concat(LINES._),line=pool[Math.floor(Math.random()*pool.length)];
+if(calm){const t=h("div",{className:"toast"},"Workout complete. Nice work.");document.body.append(t);setTimeout(()=>t.remove(),2600);return}
 el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop");
-const c=h("div",{className:"cf"}),cols=["#ff7a45","#ff4d6d","#6366f1","#22c55e","#f59e0b","#06b6d4","#d946ef"];
-for(let i=0;i<48;i++){const p=h("i");p.style.cssText="left:"+Math.random()*100+"%;background:"+cols[i%7]+";--x:"+(Math.random()*160-80)+"px;--r:"+(Math.random()*720-360)+"deg;--d:"+(1.6+Math.random()*1.2)+"s;animation-delay:"+Math.random()*.35+"s";c.append(p)}
-document.body.append(c);setTimeout(()=>c.remove(),3400)}
+try{navigator.vibrate&&navigator.vibrate([40,30,80])}catch(_){}
+let k;do{k=Math.floor(Math.random()*4)}while(k===lastCe);lastCe=k;
+const o=h("div",{className:"ce"}),app=document.getElementById("app"),shake=ms=>setTimeout(()=>{app.classList.remove("shk");void app.offsetWidth;app.classList.add("shk");setTimeout(()=>app.classList.remove("shk"),500)},ms);
+const txt=(c,t,d)=>h("div",{className:c,style:"--d:"+d+"s"},t);
+if(k===0){const pl=(hh,w)=>h("i",{className:"bp",style:"height:"+hh+"px;width:"+w+"px"});
+o.append(h("div",{className:"bb"},pl(96,18),pl(74,14),h("i",{className:"bs"}),pl(74,14),pl(96,18)),txt("cet","BOOM.",1.0),txt("ces",line,1.3));shake(950)}
+else if(k===1){o.append(h("div",{className:"fx"},"💪"),txt("ces cbg",line,.7))}
+else if(k===2){o.append(h("div",{className:"stm"},"COMPLETE"),stat?txt("ces",stat,.9):"",txt("ces csm",line,1.2));shake(330)}
+else{const sizes=[[64,"#1f2433"],[50,"#2b3247"],[38,"#3a4360"]];for(let n=0;n<16;n++){const z=sizes[n%3],p=h("i",{className:"pt"});p.style.cssText="left:"+(4+Math.random()*84)+"%;--s:"+z[0]+"px;background:"+z[1]+";animation-delay:"+(Math.random()*.9)+"s";o.append(p)}o.append(txt("ces",line,1.1))}
+document.body.append(o);setTimeout(()=>o.remove(),3600)}
+const AC=["Run","Bike","Row","Hike","Walk","Swim"];
+function cardioCard(pl,R,W,upd){const e=R(),c=h("div",{className:"card cd"}),lab=t=>h("div",{className:"lab"},t);
+c.append(h("div",{className:"mu"},pl.cardio));
+if(pl.rd)c.append(h("div",{className:"tl"},h("span",{className:"w"},"5′ easy"),h("span",{className:"h"},pl.rd[0]+"–"+pl.rd[1]+" × (1′ hard · 90″ easy)"),h("span",{className:"w"},"5′ cool")));
+if(pl.act){
+c.append(lab("Activity"));const chips=h("div",{className:"acts"}),ti=h("input",{type:"text",placeholder:"Other…",value:AC.includes(e.a)?"":(e.a||""),style:"margin-top:10px",on:{input:ev=>{W().a=ev.target.value;save();sync()}}});
+const sync=()=>[...chips.children].forEach(b=>b.classList.toggle("on",R().a===b.textContent));
+AC.forEach(n=>chips.append(h("button",{className:"fc"+(e.a===n?" on":""),on:{click:()=>{const w=W();w.a=w.a===n?"":n;ti.value="";save();sync()}}},n)));
+c.append(chips,ti);
+const [lo,hi]=pl.tg||[0,0],mi=h("input",{type:"number",inputMode:"numeric",value:e.c||"",on:{input:()=>{set(+mi.value||0)}}}),bar=h("i"),bw=h("div",{className:"mbar"},bar),ml=h("div",{className:"mu",style:"margin-top:6px"});
+const draw=()=>{const v=R().c||0;bar.style.width=hi?Math.min(100,v/hi*100)+"%":"0";bw.classList.toggle("met",!!lo&&v>=lo);ml.textContent=hi?(v>=lo?"Target hit":"Target "+lo+"–"+hi+" min"):""};
+const set=v=>{W().c=Math.max(0,v);save();draw();upd()};
+c.append(lab("Minutes"),h("div",{className:"stp"},h("button",{on:{click:()=>{const v=Math.max(0,(+mi.value||0)-5);mi.value=v||"";set(v)}}},"−"),mi,h("button",{on:{click:()=>{const v=(+mi.value||0)+5;mi.value=v;set(v)}}},"+")),hi?bw:"",ml);draw();
+if(pl.rd){const [rl,rh]=pl.rd,dots=h("div",{className:"dots"}),rt=h("div",{className:"mu",style:"margin-top:8px"});
+const dr=()=>{const r=R().r||0;[...dots.children].forEach((b,k)=>{b.classList.toggle("on",k<r)});rt.textContent=r?r+(r===1?" round":" rounds")+(r>=rl?" · target hit":" · target "+rl+"–"+rh):"Tap each round as you finish it"};
+for(let k=1;k<=rh;k++)dots.append(h("button",{className:k<=rl?"t":"",on:{click:()=>{const w=W();w.r=(w.r===k)?k-1:k;save();dr();upd()}}},""+k));
+c.append(lab("Rounds"),dots,rt);dr()}}
+return c}
 function block(sess,R,W,o){const pl=PLAN[sess],m=META[sess],out=[],pb=h("i"),pt=h("div",{className:"hp"}),p=ph(date),sw=(R().sw)||{},xs=(pl.ex?exs(sess,p):[]).map(o0=>{const k=sw[o0.key],v=k&&getV(k);return{v:v||o0,o:o0}}),taken=new Set(xs.map(z=>z.v.key));
-let was=null,hero;const upd=()=>{const e=R();let n=0,t=0;xs.forEach(z=>{t++;if(e.x&&e.x[z.v.key]&&(e.x[z.v.key].d||e.x[z.v.key].sk))n++});if(pl.mob)MOB[pl.mob].forEach((_,i)=>{t++;if(e.m&&e.m[i])n++});const c=t>0&&n===t;pt.textContent=t?(c?"Workout complete":n+" of "+t+" done"):"";if(was!==null&&c&&!was)celebrate(hero);was=c;pb.style.width=t?(n/t*100)+"%":"0";pb.parentNode.style.display=t?"":"none"};
+const cdDone=()=>{const e=R(),g=pl.tg?pl.tg[0]:1;return !!(e.c>=g||(pl.rd&&e.r>=pl.rd[0]))};let was=null,hero;const upd=()=>{const e=R();let n=0,t=0;xs.forEach(z=>{t++;if(e.x&&e.x[z.v.key]&&(e.x[z.v.key].d||e.x[z.v.key].sk))n++});if(pl.mob)MOB[pl.mob].forEach((_,i)=>{t++;if(e.m&&e.m[i])n++});if(pl.act){t++;if(cdDone())n++}const c=t>0&&n===t;pt.textContent=t?(c?"Workout complete":(t===1?"Log your session":n+" of "+t+" done")):"";if(was!==null&&c&&!was)celebrate(hero,sess,statOf(e));was=c;pb.style.width=t?(n/t*100)+"%":"0";pb.parentNode.style.display=t?"":"none"};
 out.push(hero=h("div",{className:"hero",vars:{"--c1":m[1],"--c2":m[2]}},h("div",{className:"hk"},o.label),h("div",{className:"ht"},NAMES[sess]||sess),h("div",{className:"hs"},m[0]),pl.ex?h("div",{className:"hw"},"Week "+p.w+" · "+p.n):"",pl.ex?h("div",{className:"hc"},p.cue):"",h("div",{className:"bar"},pb),pt,o.rm?h("button",{className:"x hx",title:"Remove",on:{click:o.rm}},"✕"):""));
 if(pl.golf)out.push(golfFields(R,W));
 if(pl.mins)out.push(minFields(R,W));
 if(pl.ex)out.push(wuCard(sess,R,W));
-if(pl.cardio){const e=R(),c=h("div",{className:"card"},h("div",{},pl.cardio));
-if(pl.act)c.append(h("input",{type:"text",placeholder:"Activity (hike, run, bike…)",value:e.a||"",style:"margin-top:12px",on:{input:ev=>{W().a=ev.target.value;save()}}}),h("div",{className:"row",style:"margin-top:10px"},h("span",{className:"mu sp"},"Minutes done"),h("input",{type:"number",inputMode:"numeric",value:e.c||"",style:NUM,on:{input:ev=>{W().c=+ev.target.value;save()}}})),pl.rounds?h("div",{className:"row",style:"margin-top:10px"},h("span",{className:"mu sp"},"Rounds completed"),h("input",{type:"number",inputMode:"numeric",value:e.r||"",style:NUM,on:{input:ev=>{W().r=+ev.target.value;save()}}})):"");
-out.push(c)}
+if(pl.cardio)out.push(cardioCard(pl,R,W,()=>upd()));
 xs.forEach(z=>out.push(exCard(z.v,R,W,upd,p,z.o,taken)));
 if(pl.mob)out.push(h("div",{className:"sec"},"Mobility"),h("div",{className:"card mob"},MOB[pl.mob].map((n,i)=>{const on=!!(R().m||{})[i];return h("label",{className:on?"on":""},h("input",{type:"checkbox",checked:on,on:{change:ev=>{ev.target.parentNode.classList.toggle("on",ev.target.checked);W().m[i]=ev.target.checked;save();upd()}}}),h("span",{},n))})));
 upd();return out}
